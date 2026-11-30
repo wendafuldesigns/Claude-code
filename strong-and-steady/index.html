@@ -176,41 +176,41 @@ button.nm{border:0;background:transparent;padding:0;text-align:left;cursor:point
 <script>
 /* ---------- the plan ---------- */
 const WK={
- A:{n:'Squat + push',lab:'S',tip:'Warm up with 5 min of easy bike, then one light set of squats. Do lifts 4 and 5 back to back to save time.',ex:[
-  {n:'Back squat',s:'3×8-10',k:'w',c:'Feet shoulder width. Sit back and down, chest tall, knees track over your toes.'},
-  {n:'Dumbbell bench press',s:'3×8-12',k:'w',c:'Shoulder blades tucked on the bench. Lower slow, then press up.'},
-  {n:'Romanian deadlift',s:'3×10-12',k:'w',c:'Soft knees, push your hips back, keep your back flat. Feel it in the back of your legs.'},
+ A:{n:'Squat + push',lab:'S',tip:'Warm up with 2 min of marching in place and 10 bodyweight squats, then one light set of goblet squats. Do lifts 4 and 5 back to back to save time.',ex:[
+  {n:'Goblet squat',s:'3×10-12',k:'w',c:'Hold one dumbbell at your chest. Sit down between your knees with your chest tall.'},
+  {n:'Dumbbell bench press',s:'3×8-12',k:'w',ph:'lb each',c:'On a bench or the floor. Lower slow, then press up.'},
+  {n:'Dumbbell Romanian deadlift',s:'3×10-12',k:'w',ph:'lb each',c:'Soft knees, push your hips back, keep your back flat. Feel it in the back of your legs.'},
   {n:'One-arm dumbbell row',s:'3×10-12 per arm',k:'w',c:'One hand and one knee on the bench. Pull the weight toward your hip.'},
-  {n:'Lateral raises',s:'3×12-15',k:'w',c:'Go light. Lift out to the sides to shoulder height, then lower slow.'},
+  {n:'Lateral raises',s:'3×12-15',k:'w',ph:'lb each',c:'Go light. Lift out to the sides to shoulder height, then lower slow.'},
   {n:'Plank',s:'3×30-45 sec',k:'t',u:'sec',c:'One straight line from head to heels. Squeeze your glutes and keep breathing.'},
-  {n:'Bike intervals',s:'6 rounds, 30 sec fast, 60 sec easy',k:'t',u:'min',o:1,c:'Total minutes ridden. Skip it on low energy days.'}
+  {n:'Cardio burst',s:'5 rounds, 30 sec fast, 30 sec rest',k:'t',u:'min',o:1,c:'Jumping jacks or high knees. Fast marching works too. Log total minutes. Skip it on low energy days.'}
  ]},
- B:{n:'Glutes + pull',lab:'G',tip:'Warm up with 5 min of easy bike and 10 glute bridges. Do lifts 5 and 6 back to back to save time.',ex:[
-  {n:'Barbell hip thrust',s:'3×8-12',k:'w',c:'Upper back on the bench, bar over your hips. Drive up and squeeze at the top.'},
-  {n:'Bulgarian split squat',s:'3×8-10 per leg',k:'w',c:'Back foot on the bench. Too tough today? Do reverse lunges instead.'},
-  {n:'Dumbbell shoulder press',s:'3×8-10',k:'w',c:'Sit tall on the bench. Press up with ribs down and no arching.'},
-  {n:'Pull-ups, band assisted',s:'3×5-8',k:'bw',c:'Loop a band around the bar and your knee. Pull your chest to the bar. Band pulldowns work too.'},
-  {n:'Kettlebell swings',s:'3×15',k:'w',c:'Hinge back, snap your hips forward, let the bell float. Your arms just guide it.'},
-  {n:'Hanging knee raises',s:'3×8-12',k:'bw',c:'Hang from the bar or rest on the leg lift pads. Pull your knees up slow.'},
-  {n:'Battle rope waves',s:'5 rounds, 20 sec on, 40 sec off',k:'t',u:'min',o:1,c:'Total minutes of work. Skip it on low energy days.'}
+ B:{n:'Glutes + pull',lab:'G',tip:'Warm up with 10 glute bridges and 10 arm circles each way. Do lifts 5 and 6 back to back to save time.',ex:[
+  {n:'Dumbbell hip thrust',s:'3×10-12',k:'w',c:'Upper back on a bench or the couch, dumbbell on your hips. Drive up and squeeze at the top.'},
+  {n:'Bulgarian split squat',s:'3×8-10 per leg',k:'w',ph:'lb each',c:'Back foot on a bench or chair, dumbbells at your sides. Too tough today? Do reverse lunges instead.'},
+  {n:'Dumbbell shoulder press',s:'3×8-10',k:'w',ph:'lb each',c:'Sit tall on the bench. Press up with ribs down and no arching.'},
+  {n:'Reverse fly',s:'3×12-15',k:'w',ph:'lb each',c:'Hinge forward with a flat back. Lift the dumbbells out to the sides and squeeze your shoulder blades.'},
+  {n:'Dumbbell swings',s:'3×15',k:'w',c:'Hold one dumbbell with both hands. Hinge back, snap your hips forward, and let it float up.'},
+  {n:'Dead bug',s:'3×8 per side',k:'bw',c:'On your back, arms up, knees bent over your hips. Lower the opposite arm and leg slow. Keep your lower back flat.'},
+  {n:'Mountain climbers',s:'5 rounds, 30 sec on, 30 sec rest',k:'t',u:'min',o:1,c:'Hands under shoulders, drive your knees in fast. Log total minutes. Skip it on low energy days.'}
  ]},
- C:{n:'Deadlift + total body',lab:'D',tip:'Warm up with 5 min of easy bike and 5 slow bodyweight deadlifts. Heavy day, so rest 90 sec between deadlift sets.',ex:[
-  {n:'Deadlift',s:'3×6-8',k:'w',c:'Bar over mid foot. Flat back, push the floor away, then stand tall.'},
+ C:{n:'Deadlift + total body',lab:'D',tip:'Warm up with 5 slow bodyweight deadlifts and 10 push-ups from your knees. Heavy day, so rest 90 sec between deadlift sets.',ex:[
+  {n:'Dumbbell deadlift',s:'3×8-10',k:'w',ph:'lb each',c:'Dumbbells at your sides. Flat back, push the floor away, then stand tall.'},
   {n:'Push-ups',s:'3×8-12',k:'bw',c:'Hands on the bench if you need to. Keep your body in one line.'},
-  {n:'Barbell row',s:'3×8-10',k:'w',c:'Hinge forward with a flat back. Pull the bar to your belly button.'},
-  {n:'Reverse lunge',s:'3×10 per leg',k:'w',c:'Step back, lower the back knee, push through your front heel.'},
-  {n:'Ball hamstring curl',s:'3×10-12',k:'bw',c:'Heels on the ball. Lift your hips, roll the ball in, then roll it out.'},
-  {n:'Pallof press (band)',s:'3×10 per side',k:'b',c:'Band at chest height. Press out and hold. Do not let it turn you.'},
-  {n:'Kettlebell carry',s:'4×40 steps',k:'w',rp:'steps',o:1,c:'A kettlebell in each hand. Stand tall and walk steady.'}
+  {n:'Bent-over dumbbell row',s:'3×10-12',k:'w',ph:'lb each',c:'Hinge forward with a flat back. Pull both dumbbells toward your hips.'},
+  {n:'Reverse lunge',s:'3×10 per leg',k:'w',ph:'lb each',c:'Step back, lower the back knee, push through your front heel.'},
+  {n:'Single-leg glute bridge',s:'3×10 per leg',k:'bw',c:'On your back, one foot flat, the other leg up. Lift your hips, squeeze, and lower slow.'},
+  {n:'Bicycle crunches',s:'3×12 per side',k:'bw',c:'Slow and steady. Turn your shoulder toward the opposite knee. Do not pull on your neck.'},
+  {n:'Dumbbell carry',s:'4×40 steps',k:'w',ph:'lb each',rp:'steps',o:1,c:'A dumbbell in each hand. Stand tall and walk steady.'}
  ]}
 };
 const CODES=['A','B','C'];
-const GCAP={'A-0':'Shown: barbell squat','A-1':'Shown: barbell bench press. Dumbbells move the same way.','A-2':'Shown: barbell Romanian deadlift. Dumbbells work the same way.','A-4':'Shown: dumbbell lateral raises','A-5':'Shown: plank','B-0':'Shown: barbell hip thrust','B-2':'Shown: seated barbell shoulder press. Dumbbells work the same way.','B-3':'Shown: pull-ups. Add a band for help.','B-5':'Shown: hanging knee raises','C-0':'Shown: barbell deadlift','C-2':'Shown: barbell bent-over row'};
+const GCAP={'A-1':'Shown: barbell bench press. Dumbbells move the same way.','A-2':'Shown: barbell Romanian deadlift. Dumbbells work the same way.','A-4':'Shown: dumbbell lateral raises','A-5':'Shown: plank','B-0':'Shown: barbell hip thrust. A dumbbell works the same way.','B-2':'Shown: seated barbell shoulder press. Dumbbells work the same way.','C-0':'Shown: barbell deadlift. Dumbbells at your sides work the same way.','C-2':'Shown: barbell bent-over row. Dumbbells work the same way.'};
 const MN={chest:'Chest',delts:'Shoulders',biceps:'Biceps',triceps:'Triceps',traps:'Traps',lats:'Lats',abs:'Core',lowback:'Lower back',glutes:'Glutes',quads:'Quads',hams:'Hamstrings',calves:'Calves'};
 const MUS={
-A:[[['quads','glutes'],['hams','lowback','abs']],[['chest'],['delts','triceps']],[['hams','glutes'],['lowback']],[['lats'],['biceps','traps']],[['delts'],['traps']],[['abs'],['lowback','delts']],[['quads','glutes'],['hams','calves']]],
-B:[[['glutes'],['hams','quads']],[['quads','glutes'],['hams','calves']],[['delts'],['triceps','traps']],[['lats'],['biceps','traps']],[['glutes','hams'],['lowback','delts','abs']],[['abs'],[]],[['delts','abs'],['lats','triceps']]],
-C:[[['hams','glutes','lowback'],['quads','traps','lats']],[['chest'],['triceps','delts','abs']],[['lats','traps'],['biceps','lowback']],[['quads','glutes'],['hams','calves']],[['hams'],['glutes','calves']],[['abs'],['delts']],[['traps','abs'],['delts','glutes']]]
+A:[[['quads','glutes'],['hams','abs','lowback']],[['chest'],['delts','triceps']],[['hams','glutes'],['lowback']],[['lats'],['biceps','traps']],[['delts'],['traps']],[['abs'],['lowback','delts']],[['quads','calves'],['glutes','delts']]],
+B:[[['glutes'],['hams','quads']],[['quads','glutes'],['hams','calves']],[['delts'],['triceps','traps']],[['delts','traps'],['lats']],[['glutes','hams'],['lowback','delts','abs']],[['abs'],[]],[['abs','quads'],['delts','chest','glutes']]],
+C:[[['hams','glutes','lowback'],['quads','traps','lats']],[['chest'],['triceps','delts','abs']],[['lats','traps'],['biceps','lowback']],[['quads','glutes'],['hams','calves']],[['glutes','hams'],['abs']],[['abs'],[]],[['traps','abs'],['delts','glutes']]]
 };
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -481,7 +481,7 @@ function rowHtml(w,x,i,e,k){
   if(x.k==='t'){
     inputs=`<input class="wt" data-i="${i}" id="wt-${i}" inputmode="decimal" placeholder="${esc(h||x.u)}" value="${esc(v)}" aria-label="${x.u==='min'?'Minutes':'Seconds'} for ${esc(x.n)}">`;
   }else{
-    const ph=x.k==='bw'?'BW':(x.k==='b'?'band':'lb');
+    const ph=x.ph||(x.k==='bw'?'BW':(x.k==='b'?'band':'lb'));
     inputs=`<input class="wt" data-i="${i}" id="wt-${i}" inputmode="decimal" placeholder="${esc(h||ph)}" value="${esc(v)}" aria-label="${x.k==='bw'?'Body weight or added weight':(x.k==='b'?'Band strength':'Weight')} for ${esc(x.n)}"><input class="rp" data-i="${i}" id="rp-${i}" inputmode="numeric" placeholder="${esc(x.rp||'reps')}" value="${esc(r)}" aria-label="${esc(x.rp||'Reps')} performed for ${esc(x.n)}">`;
   }
   const hasG=!!GCAP[id];
