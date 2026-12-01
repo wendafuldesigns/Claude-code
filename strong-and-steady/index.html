@@ -99,6 +99,9 @@ button.nm{border:0;background:transparent;padding:0;text-align:left;cursor:point
 .gif img{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:3/2;border-radius:10px;margin:0 auto;background:var(--soft)}
 .gif p{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:center}
 .bmap{margin:10px 0 12px}
+.mtog{display:inline-flex;align-items:center;margin:6px 0 4px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer}
+.mtog[aria-expanded="true"]{border-color:var(--c)}
+.cue{flex-basis:100%;margin:0;font-size:14px;color:var(--mute)}
 .mcap{margin:0 0 6px;font-size:14px;color:var(--mute);text-align:center}
 .bmap svg{display:block;width:100%;max-width:340px;margin:0 auto}
 .bb{fill:var(--figb);stroke:var(--fl);stroke-width:1;stroke-linejoin:round}
@@ -415,8 +418,7 @@ function mapHtml(w){
   const pill=(k,o)=>`<span class='pill'><i style='opacity:${o}'></i>${MN[k]}</span>`;
   const row=(l,a,o)=>`<div class='mrow'><span class='mlab'>${l}</span><div class='pl'>${a.length?a.map(k=>pill(k,o)).join(''):"<span class='pill none'>None</span>"}</div></div>`;
   const cap=pick<0?'Whole workout. Tap a lift name to focus it.':esc(WK[w].ex[pick].n)+'. Tap it again for the whole workout.';
-  const cue=pick>=0?`<p class='mcap'>${esc(WK[w].ex[pick].c)}</p>`:'';
-  return `<div class='bmap'><p class='mcap'>${cap}</p>${cue}<svg viewBox='0 0 380 385' role='img' aria-label='Front and back body map of the muscles worked'>${FIG}</svg>${row('Primary',P,1)}${row('Secondary',Q,0.45)}</div>`;
+  return `<div class='bmap' id='bmap'><p class='mcap'>${cap}</p><svg viewBox='0 0 380 385' role='img' aria-label='Front and back body map of the muscles worked'>${FIG}</svg>${row('Primary',P,1)}${row('Secondary',Q,0.45)}</div>`;
 }
 function paintMap(w){
   if(w==='R')return;
@@ -427,7 +429,7 @@ function paintMap(w){
 /* ---------- views ---------- */
 const today=new Date();
 let sel=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-let pick=-1,fopen=-1;
+let pick=-1,fopen=-1,mapOpen=false;
 let view=new Date(today.getFullYear(),today.getMonth(),1);
 
 function renderHead(){
@@ -485,7 +487,7 @@ function rowHtml(w,x,i,e,k){
     inputs=`<input class="wt" data-i="${i}" id="wt-${i}" inputmode="decimal" placeholder="${esc(h||ph)}" value="${esc(v)}" aria-label="${x.k==='bw'?'Body weight or added weight':(x.k==='b'?'Band strength':'Weight')} for ${esc(x.n)}"><input class="rp" data-i="${i}" id="rp-${i}" inputmode="numeric" placeholder="${esc(x.rp||'reps')}" value="${esc(r)}" aria-label="${esc(x.rp||'Reps')} performed for ${esc(x.n)}">`;
   }
   const hasG=!!GCAP[id];
-  return `<li class="row${on?' on':''}${pick===i?' pick':''}"><button class="ck" role="checkbox" aria-checked="${on}" data-i="${i}" aria-label="Mark ${esc(x.n)} done">${on?'✓':''}</button><div class="nmw"><button class="nm" data-i="${i}" aria-pressed="${pick===i}" aria-label="Show muscles for ${esc(x.n)}"><span>${esc(x.n)}</span></button><div class="esub"><small>${esc(x.s)}</small>${x.o?'<span class="opt">Optional</span>':''}${hasG?`<button class="fbtn" data-i="${i}" aria-expanded="${fopen===i}">${fopen===i?'Hide form':'Form'}</button>`:''}</div></div>${inputs}${hasG&&fopen===i?`<div class="gif"><img src="form/${id}.gif" alt="Looping demo of ${esc(x.n)}" loading="lazy" width="360" height="240"><p>${esc(GCAP[id])}</p></div>`:''}</li>`;
+  return `<li class="row${on?' on':''}${pick===i?' pick':''}"><button class="ck" role="checkbox" aria-checked="${on}" data-i="${i}" aria-label="Mark ${esc(x.n)} done">${on?'✓':''}</button><div class="nmw"><button class="nm" data-i="${i}" aria-pressed="${pick===i}" aria-label="Show form tip for ${esc(x.n)}"><span>${esc(x.n)}</span></button><div class="esub"><small>${esc(x.s)}</small>${x.o?'<span class="opt">Optional</span>':''}${hasG?`<button class="fbtn" data-i="${i}" aria-expanded="${fopen===i}">${fopen===i?'Hide form':'Form'}</button>`:''}</div></div>${inputs}${pick===i?`<p class="cue">${esc(x.c)}</p>`:''}${hasG&&fopen===i?`<div class="gif"><img src="form/${id}.gif" alt="Looping demo of ${esc(x.n)}" loading="lazy" width="360" height="240"><p>${esc(GCAP[id])}</p></div>`:''}</li>`;
 }
 function statsHtml(e){
   const s=e.s||{};
@@ -510,7 +512,7 @@ function renderPanel(){
     h+='<p class="rest">Rest day. Pick a workout above if you want to lift anyway.</p>';
   }else{
     const ex=WK[w].ex,req=ex.filter(x=>!x.o).length,n=ex.filter((x,i)=>!x.o&&e.d&&e.d[w+'-'+i]).length;
-    h+=`<p class="meta">${WK[w].n}: ${n===req?'workout complete':n+' of '+req+' lifts done'}</p><p class="tip">${esc(WK[w].tip)} Short on time? Do the first four and call it a win.</p>${mapHtml(w)}<ul>`;
+    h+=`<p class="meta">${WK[w].n}: ${n===req?'workout complete':n+' of '+req+' lifts done'}</p><p class="tip">${esc(WK[w].tip)} Short on time? Do the first four and call it a win.</p><button class="mtog" id="mtog" aria-expanded="${mapOpen}" aria-controls="bmap">${mapOpen?'Hide muscle map':'Show muscle map'}</button>${mapOpen?mapHtml(w):''}<ul>`;
     h+=ex.map((x,i)=>rowHtml(w,x,i,e,k)).join('')+'</ul>'+statsHtml(e);
   }
   h+=walkHtml(e)+bodyHtml(e);
@@ -567,12 +569,13 @@ function renderAll(){renderHead();renderCal();renderWeek();renderPanel();renderP
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('button');if(!t)return;
+  if(t.id==='mtog'){mapOpen=!mapOpen;renderPanel();return}
   if(t.classList.contains('fbtn')){const i=+t.dataset.i;fopen=fopen===i?-1:i;renderPanel();return}
   if(t.classList.contains('nm')){const i=+t.dataset.i;pick=pick===i?-1:i;renderPanel();return}
-  if(t.dataset.k){sel=parseKey(t.dataset.k);pick=-1;fopen=-1;renderAll();return}
+  if(t.dataset.k){sel=parseKey(t.dataset.k);pick=-1;fopen=-1;mapOpen=false;renderAll();return}
   if(t.dataset.nav!==undefined){
     const n=+t.dataset.nav;
-    if(n===0){view=new Date(today.getFullYear(),today.getMonth(),1);sel=new Date(today.getFullYear(),today.getMonth(),today.getDate());pick=-1;fopen=-1}
+    if(n===0){view=new Date(today.getFullYear(),today.getMonth(),1);sel=new Date(today.getFullYear(),today.getMonth(),today.getDate());pick=-1;fopen=-1;mapOpen=false}
     else view=new Date(view.getFullYear(),view.getMonth()+n,1);
     renderAll();return;
   }
@@ -612,7 +615,7 @@ document.addEventListener('input',ev=>{
 });
 document.addEventListener('change',ev=>{
   if(ev.target.id!=='wsel')return;
-  const k=key(sel);const e=S.log[k]=S.log[k]||{};e.w=ev.target.value;pick=-1;fopen=-1;e.u=Date.now();save();renderAll();
+  const k=key(sel);const e=S.log[k]=S.log[k]||{};e.w=ev.target.value;pick=-1;fopen=-1;mapOpen=false;e.u=Date.now();save();renderAll();
 });
 renderAll();renderSettings();
 </script>
