@@ -91,6 +91,10 @@ h1{font:700 32px/1.05 var(--f-head);margin:0;text-wrap:balance}
 .pcr.on .pcb{background:var(--c)}
 .pcr.on span:last-child{color:var(--mute);text-decoration:line-through}
 .upgo{margin-top:10px;border:0;background:var(--c);color:var(--on);border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer}
+.upgo{margin-right:8px}
+.upalt{margin:10px 0 0;border:1px solid var(--c);background:transparent;color:var(--ink);border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer}
+.nudge.tot{margin-top:6px}
+.mtog{margin-right:6px}
 .tinybox{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin:8px 0 4px;padding:10px 12px;background:var(--soft);border-radius:12px}
 .tinybox p{margin:0;font-size:13px;color:var(--mute);flex:1 1 200px;min-width:0}
 .tinybox.on{background:var(--t)}
@@ -264,6 +268,39 @@ const eff=d=>{const k=key(d),e=S.log[k];return e&&e.w&&(WK[e.w]||e.w==='R')?e.w:
 const isDone=d=>{const w=eff(d);if(w==='R')return false;const e=S.log[key(d)];return !!(e&&e.d)&&WK[w].ex.every((x,i)=>x.o||e.d[w+'-'+i])};
 const hasAny=d=>{const w=eff(d),e=S.log[key(d)];return w!=='R'&&!!e&&WK[w].ex.some((_,i)=>{const z=w+'-'+i;return (e.d&&e.d[z])||(e.t&&e.t[z])||(e.r&&e.r[z])})};
 const isTiny=d=>{const e=S.log[key(d)];return !!(e&&e.ty)&&eff(d)!=='R'&&!isDone(d)};
+/* same as last time: the most recent earlier day of this workout that has weights or reps */
+function lastTime(w,k){
+  const ks=Object.keys(S.log).filter(x=>x<k).sort().reverse();
+  for(const x of ks){
+    const e=S.log[x];
+    if(!WK[w]||eff(parseKey(x))!==w)continue;
+    if(WK[w].ex.some((_,i)=>{const z=w+'-'+i;return (e.t&&e.t[z])||(e.r&&e.r[z])}))return x;
+  }
+  return null;
+}
+function sameFill(w,k){
+  const src=lastTime(w,k);if(!src)return null;
+  const e=S.log[k]||{},o=S.log[src];let n=0;
+  WK[w].ex.forEach((_,i)=>{const z=w+'-'+i;if(o.t&&o.t[z]&&!(e.t&&e.t[z]))n++;if(o.r&&o.r[z]&&!(e.r&&e.r[z]))n++});
+  return n?src:null;
+}
+/* a lift from yesterday or the day before that never got done (and was not moved to a later day) */
+function missedLift(){
+  const st=startKey();
+  for(let i=1;i<=2;i++){
+    const d=addD(today,-i),w=eff(d);
+    if(key(d)<st||w==='R'||isDone(d)||isTiny(d))continue;
+    let moved=false;
+    for(let j=i-1;j>=0;j--){const e=S.log[key(addD(today,-j))];if(e&&e.w===w)moved=true}
+    if(!moved)return {d,w};
+  }
+  return null;
+}
+function showedUp(){
+  let l=0,t=0;
+  for(const k of Object.keys(S.log)){const d=parseKey(k);if(isDone(d))l++;else if(isTiny(d))t++}
+  return {l,t};
+}
 function hint(id,k){const ks=Object.keys(S.log).filter(x=>x<k).sort().reverse();for(const x of ks){const v=S.log[x].t&&S.log[x].t[id];if(v)return v}return''}
 
 /* walking */
@@ -492,11 +529,13 @@ function renderWeek(){
   else if(t.lp)msg='Fresh week. Pick one small thing and start there.';
   else msg='No lifts planned this week. A walk still counts.';
   const row=(l,v,p,c)=>`<div class="meter"><span class="l">${l}</span><span class="v">${v}</span><div class="bar${c?' '+c:''}" role="presentation"><i style="width:${p}%"></i></div></div>`;
+  const su=showedUp(),sn=(n,a,b)=>n+' '+(n===1?a:b);
+  const tot=su.l+su.t?`<p class="nudge tot">Since you started: ${sn(su.l,'lift','lifts')}${su.t?' and '+sn(su.t,'tiny day','tiny days'):''}. This number only goes up.</p>`:'';
   $('week').innerHTML=`<h2>${title}</h2>`+
     `<div class="meter"><span class="l">Lifts</span><span class="v">${t.ld+t.lt} of ${t.lp}${t.lt?' ('+t.lt+' tiny)':''}</span><div class="bar seg" role="presentation">${t.seg.map(g=>`<i class="w${g.w.toLowerCase()}${g.dn?' on':(g.ty?' ty':'')}"></i>`).join('')}</div></div>`+
     row('Days at your step goal ('+fmt(goalFor(sel))+')',t.sd+' of '+t.sn,pc(t.sd,t.sn),'w')+
     row('Long walks (20+ min)',t.lw+' of '+lwGoal(),pc(t.lw,lwGoal()),'w')+
-    `<p class="nudge">${msg}</p>`;
+    `<p class="nudge">${msg}</p>`+tot;
 }
 function glHtml(d){
   const g=goalFor(d),n=stepsOf(d);
@@ -541,7 +580,8 @@ function renderPanel(){
     h+='<p class="rest">Rest day. Pick a workout above if you want to lift anyway.</p>';
   }else{
     const ex=WK[w].ex,req=ex.filter(x=>!x.o).length,n=ex.filter((x,i)=>!x.o&&e.d&&e.d[w+'-'+i]).length;
-    h+=`<p class="meta">${WK[w].n}: ${n===req?'workout complete':n+' of '+req+' lifts done'}</p><p class="tip">${esc(WK[w].tip)}</p>${isDone(sel)?'':tinyHtml(e)}<button class="mtog" id="mtog" aria-expanded="${mapOpen}" aria-controls="bmap">${mapOpen?'Hide muscle map':'Show muscle map'}</button>${mapOpen?mapHtml(w):''}<ul>`;
+    const sf=sameFill(w,k),sfl=sf?parseKey(sf).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+    h+=`<p class="meta">${WK[w].n}: ${n===req?'workout complete':n+' of '+req+' lifts done'}</p><p class="tip">${esc(WK[w].tip)}</p>${isDone(sel)?'':tinyHtml(e)}<button class="mtog" id="mtog" aria-expanded="${mapOpen}" aria-controls="bmap">${mapOpen?'Hide muscle map':'Show muscle map'}</button>${sf?`<button class="mtog samebtn" aria-label="Fill the empty weight and rep boxes from ${esc(sfl)}">Same as last time (${esc(sfl)})</button>`:''}${mapOpen?mapHtml(w):''}<ul>`;
     h+=ex.map((x,i)=>rowHtml(w,x,i,e,k)).join('')+'</ul>'+statsHtml(e);
   }
   h+=walkHtml(e)+bodyHtml(e);
@@ -609,7 +649,11 @@ function renderUp(){
   el.className='up w'+w.toLowerCase();el.hidden=false;
   let h=`<p class="eyebrow">Up next</p><div class="uph"><b>${x.lab}</b><h2>${when}: ${esc(x.n)}</h2></div><p class="line">About 45 min, ${req} lifts. ${line}</p>`;
   if(diff<=1)h+='<div class="pcs">'+PREP.map(i=>`<button class="pcr${p[i[0]]?' on':''}" role="checkbox" aria-checked="${!!p[i[0]]}" data-p="${i[0]}" data-k="${k}"><span class="pcb">${p[i[0]]?'✓':''}</span><span>${esc(i[1])}</span></button>`).join('')+'</div>';
+  const ms=missedLift(),tw=eff(today);
+  const mday=ms?ms.d.toLocaleDateString(undefined,{weekday:'long'}):'';
+  if(ms&&diff===0&&tw!=='R')h+=`<p class="line">Missed ${mday}? No catch-up needed. Today's workout is just as good.</p>`;
   h+=`<button class="upgo" data-k="${k}">Open workout</button>`;
+  if(ms&&tw==='R')h+=`<button class="upalt" data-w="${ms.w}">Do ${esc(WK[ms.w].n)} today</button><p class="line">Missed ${mday}? You can do it today, or just wait for ${diff===1?"tomorrow's":when+"'s"} lift.</p>`;
   el.innerHTML=h;
 }
 function refreshLight(){renderUp();renderHead();renderCal();renderWeek();renderProgress()}
@@ -619,6 +663,20 @@ function renderAll(){renderUp();renderHead();renderCal();renderWeek();renderPane
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('button');if(!t)return;
   if(t.classList.contains('pcr')){const k=t.dataset.k,e=S.log[k]=S.log[k]||{};e.p=e.p||{};e.p[t.dataset.p]=!e.p[t.dataset.p];e.u=Date.now();save();renderUp();return}
+  if(t.classList.contains('upalt')){
+    const k=key(today),e=S.log[k]=S.log[k]||{};e.w=t.dataset.w;e.u=Date.now();save();
+    sel=new Date(today.getFullYear(),today.getMonth(),today.getDate());view=new Date(sel.getFullYear(),sel.getMonth(),1);pick=-1;fopen=-1;mapOpen=false;renderAll();return;
+  }
+  if(t.classList.contains('samebtn')){
+    const k=key(sel),w=eff(sel),src=lastTime(w,k);if(!src)return;
+    const e=S.log[k]=S.log[k]||{},o=S.log[src];
+    WK[w].ex.forEach((_,i)=>{
+      const z=w+'-'+i;
+      if(o.t&&o.t[z]&&!(e.t&&e.t[z])){e.t=e.t||{};e.t[z]=o.t[z]}
+      if(o.r&&o.r[z]&&!(e.r&&e.r[z])){e.r=e.r||{};e.r[z]=o.r[z]}
+    });
+    e.u=Date.now();save();renderAll();return;
+  }
   if(t.classList.contains('upgo')){
     sel=parseKey(t.dataset.k);view=new Date(sel.getFullYear(),sel.getMonth(),1);pick=-1;fopen=-1;mapOpen=false;renderAll();
     $('panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return;
