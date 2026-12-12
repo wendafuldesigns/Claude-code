@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5 Things to Set Up Before 2027 (carousel source)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --evergreen: #54645b;
+    --sage: #94a69c;
+    --light-sage: #dadfdc;
+    --charcoal: #373a40;
+    --warm: #faf5f0;
+    --sand: #dfdad4;
+    --cream: #fdfff0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2b2f2d; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0;
+         font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    padding: 90px 90px 80px; display: flex; flex-direction: column;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .slide.dark  { background: var(--evergreen); color: var(--cream); }
+  .slide.cream { background: var(--warm);      color: var(--evergreen); }
+  .slide.sage  { background: var(--light-sage); color: var(--evergreen); }
+
+  /* little label pill */
+  .chip {
+    font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 25px;
+    letter-spacing: .16em; text-transform: uppercase;
+    border: 2.5px solid currentColor; border-radius: 999px; padding: 14px 30px 13px;
+    display: inline-block; line-height: 1;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
+  .num { font-style: italic; font-weight: 500; font-size: 170px; line-height: .78; color: var(--sage); margin-top: 6px; }
+  .sage .num { color: var(--evergreen); opacity: .55; }
+
+  h2 {
+    font-weight: 800; text-transform: uppercase; font-size: 84px; line-height: 1.06;
+    letter-spacing: .005em; margin-top: 38px; text-wrap: balance; position: relative; z-index: 2;
+  }
+
+  ul { list-style: none; margin-top: 52px; position: relative; z-index: 2; }
+  li {
+    position: relative; padding-left: 48px; margin-bottom: 32px;
+    font-weight: 500; font-size: 46px; line-height: 1.28; color: var(--charcoal);
+  }
+  li::before {
+    content: ''; position: absolute; left: 4px; top: 23px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--sage);
+  }
+  .sage li::before { background: var(--evergreen); }
+
+  .takeaway {
+    margin-top: auto; background: var(--evergreen); color: var(--cream);
+    border-radius: 30px; padding: 32px 42px 34px;
+    font-style: italic; font-weight: 600; font-size: 50px; line-height: 1.15;
+    position: relative; z-index: 2;
+  }
+  .dark .takeaway { background: var(--cream); color: var(--evergreen); }
+
+  .foot {
+    display: flex; justify-content: space-between; align-items: center; margin-top: 40px;
+    font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 26px;
+    letter-spacing: .08em; position: relative; z-index: 2; opacity: .9;
+  }
+  .swipe { display: inline-flex; align-items: center; gap: 14px; text-transform: uppercase; letter-spacing: .16em; font-size: 24px; }
+
+  /* ---------- cover ---------- */
+  .cover .halo {
+    position: absolute; right: -210px; top: 330px; width: 760px; height: 760px; border-radius: 50%;
+    background: var(--sage); opacity: .22;
+  }
+  .cover h1 {
+    font-weight: 800; text-transform: uppercase; font-size: 122px; line-height: 1.0;
+    margin-top: 54px; position: relative; z-index: 2; letter-spacing: -.005em;
+  }
+  .cover .sub {
+    font-style: italic; font-weight: 500; font-size: 56px; line-height: 1.2; color: var(--light-sage);
+    margin-top: 30px; position: relative; z-index: 2;
+  }
+  .cover .card {
+    position: absolute; left: 290px; bottom: -70px; width: 740px; transform: rotate(-3deg);
+    background: var(--warm); color: var(--evergreen); border-radius: 26px;
+    padding: 46px 52px 90px; box-shadow: 0 30px 60px rgba(0,0,0,.28); z-index: 3;
+  }
+  .tape {
+    position: absolute; top: -24px; left: 50%; margin-left: -95px; width: 190px; height: 50px;
+    background: rgba(148,166,156,.78); transform: rotate(2.5deg);
+  }
+  .card .card-title {
+    font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .18em;
+    text-transform: uppercase; padding-bottom: 20px; border-bottom: 2.5px solid var(--sage); margin-bottom: 14px;
+  }
+  .card .row { display: flex; align-items: center; gap: 26px; padding: 15px 0; border-bottom: 1.5px dashed var(--sand);
+    font-weight: 600; font-size: 40px; color: var(--charcoal); line-height: 1.1; }
+  .card .row:last-child { border-bottom: none; }
+  .box { flex: none; width: 36px; height: 36px; border: 3px solid var(--evergreen); border-radius: 9px; }
+  .cover .swipe-cue { position: absolute; left: 90px; bottom: 80px; z-index: 4; color: var(--cream); }
+
+  /* ---------- CTA ---------- */
+  .cta h1 {
+    font-weight: 800; text-transform: uppercase; font-size: 92px; line-height: 1.03;
+    margin-top: 44px; text-wrap: balance;
+  }
+  .cta .lead { font-style: italic; font-weight: 500; font-size: 46px; line-height: 1.25; color: var(--light-sage); margin-top: 28px; }
+  .cta .card {
+    background: var(--warm); color: var(--evergreen); border-radius: 26px; padding: 40px 48px 26px;
+    margin-top: 46px; transform: rotate(1deg); box-shadow: 0 24px 50px rgba(0,0,0,.25);
+    position: relative; z-index: 2;
+  }
+  .cta .card .card-title {
+    font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .18em;
+    text-transform: uppercase; padding-bottom: 18px; border-bottom: 2.5px solid var(--sage); margin-bottom: 8px;
+  }
+  .cta .row { display: flex; align-items: center; gap: 28px; padding: 13px 0; border-bottom: 1.5px dashed var(--sand);
+    font-weight: 600; font-size: 42px; color: var(--charcoal); line-height: 1.1; }
+  .cta .row:last-child { border-bottom: none; }
+  .cta .n { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--evergreen); color: var(--cream);
+    font-family: 'Playfair Display', serif; font-weight: 700; font-size: 30px; display: grid; place-items: center; line-height: 1; padding-bottom: 2px; }
+  .btn {
+    margin-top: auto; background: var(--cream); color: var(--evergreen); border-radius: 999px;
+    padding: 28px 40px 30px; text-align: center; position: relative; z-index: 2;
+  }
+  .btn .big { font-weight: 800; font-size: 60px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
+  .btn .small { font-style: italic; font-weight: 500; font-size: 38px; margin-top: 6px; color: var(--charcoal); }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide dark cover" id="s1">
+  <div class="halo"></div>
+  <div class="top">
+    <span class="chip">December reset</span>
+    <span style="font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:26px;letter-spacing:.08em;margin-top:12px;opacity:.9">@wendafulplanning</span>
+  </div>
+  <h1>5 things to set up before 2027</h1>
+  <p class="sub">so January doesn&rsquo;t start with a pile</p>
+  <div class="swipe-cue"><span class="swipe" style="color:var(--cream)">swipe
+    <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  <div class="card">
+    <div class="tape"></div>
+    <div class="card-title">Before the new year</div>
+    <div class="row"><span class="box"></span>One spot for new stuff</div>
+    <div class="row"><span class="box"></span>Dates on one calendar</div>
+    <div class="row"><span class="box"></span>One task list</div>
+    <div class="row"><span class="box"></span>A home for your info</div>
+    <div class="row"><span class="box"></span>A weekly reset</div>
+  </div>
+</section>
+
+<!-- 2 INBOX -->
+<section class="slide cream" id="s2">
+  <div class="top"><span class="chip">The Inbox</span><span class="num">01</span></div>
+  <h2>Pick one spot for new stuff</h2>
+  <ul>
+    <li>Choose one capture spot, like a notes app or a brain dump page</li>
+    <li>Keep it close, on your phone or your desk</li>
+    <li>Toss in random thoughts as they pop up</li>
+    <li>Sort it once a week</li>
+  </ul>
+  <div class="takeaway">Capture now. Sort later.</div>
+  <div class="foot"><span>@wendafulplanning</span><span class="swipe">swipe <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</section>
+
+<!-- 3 CALENDAR -->
+<section class="slide sage" id="s3">
+  <div class="top"><span class="chip">The Calendar</span><span class="num">02</span></div>
+  <h2>Put your dates on one calendar</h2>
+  <ul>
+    <li>Pick one calendar for appointments</li>
+    <li>Add school breaks and early release days</li>
+    <li>Drop in birthdays and trips</li>
+    <li>Peek at the first two weeks of January</li>
+  </ul>
+  <div class="takeaway">Has a date? It goes on the calendar.</div>
+  <div class="foot"><span>@wendafulplanning</span><span class="swipe">swipe <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</section>
+
+<!-- 4 TASKS -->
+<section class="slide cream" id="s4">
+  <div class="top"><span class="chip">The Tasks</span><span class="num">03</span></div>
+  <h2>Clear out the task pile</h2>
+  <ul>
+    <li>Brain dump everything in your head</li>
+    <li>Cross off what&rsquo;s already done</li>
+    <li>Delete what doesn&rsquo;t matter anymore</li>
+    <li>Move the rest to one task list</li>
+  </ul>
+  <div class="takeaway">One list is plenty.</div>
+  <div class="foot"><span>@wendafulplanning</span><span class="swipe">swipe <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</section>
+
+<!-- 5 NOTES -->
+<section class="slide sage" id="s5">
+  <div class="top"><span class="chip">The Notes</span><span class="num">04</span></div>
+  <h2>Give your info a home</h2>
+  <ul>
+    <li>Start a note for gift ideas and kid sizes</li>
+    <li>Save paint colors and the wifi code</li>
+    <li>Put warranties and receipts in one folder</li>
+    <li>Keep a someday list for loose ideas</li>
+  </ul>
+  <div class="takeaway">Google it twice? Give it a home.</div>
+  <div class="foot"><span>@wendafulplanning</span><span class="swipe">swipe <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</section>
+
+<!-- 6 WEEKLY RESET -->
+<section class="slide cream" id="s6">
+  <div class="top"><span class="chip">The Reset</span><span class="num">05</span></div>
+  <h2>Set up your weekly reset</h2>
+  <ul>
+    <li>Claim one time slot, like Sunday night</li>
+    <li>Set a 15 minute timer</li>
+    <li>Look back, then look ahead</li>
+    <li>Choose your top 3 and let one thing go</li>
+  </ul>
+  <div class="takeaway">Set it up. Keep it going.</div>
+  <div class="foot"><span>@wendafulplanning</span><span class="swipe">swipe <svg width="44" height="18" viewBox="0 0 44 18"><path d="M2 9h38M32 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</section>
+
+<!-- 7 CTA -->
+<section class="slide dark cta" id="s7">
+  <div class="top"><span class="chip">Next step</span></div>
+  <h1>Grab the free Weekly Reset Kit</h1>
+  <p class="lead">A short reset to keep your system going.</p>
+  <div class="card">
+    <div class="card-title">Inside the kit</div>
+    <div class="row"><span class="n">1</span>Brain dump</div>
+    <div class="row"><span class="n">2</span>Look back and ahead</div>
+    <div class="row"><span class="n">3</span>Pick your top 3</div>
+    <div class="row"><span class="n">4</span>Let something go</div>
+  </div>
+  <div class="btn">
+    <div class="big">Comment RESET</div>
+    <div class="small">and I&rsquo;ll send it your way</div>
+  </div>
+  <div class="foot"><span>@wendafulplanning</span><span style="font-style:italic;font-family:'Playfair Display',serif;letter-spacing:0;font-size:28px">Planning systems for real life</span></div>
+</section>
+
+</body>
+</html>
