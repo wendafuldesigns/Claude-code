@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A place for everything</title>
+<meta name="claude:search" content="A photo-based decluttering tool. Take or upload a picture of a messy spot and it suggests a labeled home for every item, a tiny first step, a 5, 20 and 60 minute reset checklist, and small habits to keep the spot tidy. Saves each spot and lets you check in later with a new photo. Calm sage and evergreen look with label-maker style tags. Also called a home organizing planner, declutter helper or tidy-up checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root {
+  /* Layout idea: one calm column. A photo-first capture card, then a plan that reads like a labeled shelf.
+     The punched label tag is the one bold move. Everything else stays quiet. */
+  --bg: #faf5f0;
+  --card: #ffffff;
+  --field: #f4f1ed;
+  --ink: #373a40;
+  --ink-2: #545454;
+  --line: #dfdad4;
+  --wash: #dadfdc;
+  --sage: #94a69c;
+  --green: #54645b;
+  --on-green: #fdfff0;
+  --warn-bg: #f6e9e5;
+  --warn-ink: #7d3f33;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161c18;
+    --card: #202823;
+    --field: #1a211d;
+    --ink: #eceee9;
+    --ink-2: #a9b4ae;
+    --line: #323d37;
+    --wash: #2a352f;
+    --sage: #6f857a;
+    --green: #8aa898;
+    --on-green: #10201a;
+    --warn-bg: #3a2622;
+    --warn-ink: #efb9aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161c18;
+  --card: #202823;
+  --field: #1a211d;
+  --ink: #eceee9;
+  --ink-2: #a9b4ae;
+  --line: #323d37;
+  --wash: #2a352f;
+  --sage: #6f857a;
+  --green: #8aa898;
+  --on-green: #10201a;
+  --warn-bg: #3a2622;
+  --warn-ink: #efb9aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6.4vw, 46px); letter-spacing: -0.01em; }
+h2 { font-size: clamp(22px, 4.4vw, 28px); }
+h3 { font-size: 19px; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+
+.app { max-width: 880px; margin: 0 auto; padding: 14px 16px 72px; }
+.stack { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 0 26px; }
+.brand { font: 600 21px/1 var(--display); background: none; border: 0; padding: 6px 0; cursor: pointer; color: var(--ink); }
+.tabs { display: flex; gap: 4px; background: var(--wash); padding: 4px; border-radius: 12px; }
+.tabs button { border: 0; background: transparent; padding: 0 16px; min-height: 40px; border-radius: 9px; font-weight: 600; font-size: 15px; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tabs button[aria-current="page"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .14); }
+.count { font-size: 12px; font-weight: 700; background: var(--green); color: var(--on-green); border-radius: 999px; padding: 2px 7px; min-width: 20px; text-align: center; }
+.count:empty { display: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1.5px solid transparent; font-weight: 600; font-size: 16px; cursor: pointer; text-align: center; }
+.btn .ic { display: inline-flex; }
+.btn.primary { background: var(--green); color: var(--on-green); }
+.btn.secondary { background: transparent; border-color: var(--sage); color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink-2); padding: 0 10px; }
+.btn.lg { min-height: 52px; font-size: 17px; width: 100%; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.small-btn { min-height: 40px; font-size: 15px; padding: 0 14px; }
+.back { background: none; border: 0; padding: 4px 0; color: var(--ink-2); font-weight: 600; cursor: pointer; align-self: flex-start; }
+
+/* cards + intro */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.intro { display: flex; flex-direction: column; gap: 12px; }
+.intro p { color: var(--ink-2); font-size: 18px; max-width: 52ch; }
+
+/* capture */
+.capture { display: flex; flex-direction: column; gap: 18px; }
+.drop { border: 2px dashed var(--sage); border-radius: 12px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: var(--field); }
+.drop.over { border-color: var(--green); background: var(--wash); }
+.drop-hint { color: var(--ink-2); }
+.photos { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.ph { position: relative; width: 104px; height: 104px; border-radius: 10px; overflow: hidden; background: var(--wash); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.photos.small .ph { width: 72px; height: 72px; }
+.ph-x { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .62); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 15px; }
+textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; background: var(--field); padding: 12px 14px; resize: vertical; min-height: 76px; line-height: 1.45; }
+.alert { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 12px 14px; font-weight: 500; }
+.note-line { font-size: 14px; color: var(--ink-2); text-align: center; min-height: 20px; }
+
+/* loading */
+.loading { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; padding: 28px 20px; }
+.loading-msg { font: 500 22px/1.25 var(--display); }
+.bar { width: min(420px, 100%); height: 8px; background: var(--wash); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 6%; background: var(--green); border-radius: 99px; transition: width .6s ease; }
+
+/* spots */
+.sec { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lede { color: var(--ink-2); max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.spot-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: left; padding: 0; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+.spot-card .cover { aspect-ratio: 4 / 3; background: var(--wash); }
+.spot-card .cover img { width: 100%; height: 100%; object-fit: cover; }
+.spot-card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.spot-card h3 { font-size: 20px; }
+.meter { height: 6px; border-radius: 99px; background: var(--wash); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--green); }
+.empty { text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; padding: 36px 20px; }
+
+/* plan */
+.head { display: flex; flex-direction: column; gap: 14px; }
+.title-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.chip { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: 1.5px solid var(--sage); border-radius: 99px; padding: 4px 10px; color: var(--ink-2); }
+.hero-photos { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-photos img { height: 190px; width: auto; max-width: 100%; border-radius: 12px; object-fit: cover; }
+.seen { font-size: 18px; max-width: 60ch; }
+.why { background: var(--wash); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; max-width: 60ch; }
+.why b { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--wash); padding: 5px; border-radius: 12px; }
+.tier-tab { min-height: 58px; border: 0; background: transparent; border-radius: 8px; font-weight: 700; font-size: 16px; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; padding: 4px; }
+.tier-tab small { font-size: 12px; font-weight: 500; }
+.tier-tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .14); }
+.panel { display: flex; flex-direction: column; gap: 6px; }
+.panel h3 { font-style: italic; margin-bottom: 6px; }
+.step { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 13px 2px; border-top: 1px solid var(--line); cursor: pointer; min-height: 52px; }
+.step input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { flex: none; width: 26px; height: 26px; border: 2px solid var(--sage); border-radius: 8px; display: grid; place-items: center; margin-top: 0; background: var(--card); }
+.step input:checked + .box { background: var(--green); border-color: var(--green); }
+.step input:checked + .box::after { content: ""; width: 6px; height: 12px; border: solid var(--on-green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.step input:focus-visible + .box { outline: 3px solid var(--sage); outline-offset: 2px; }
+.step input:checked ~ .step-text { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--sage); }
+.cheer { background: var(--wash); border-radius: 10px; padding: 12px 14px; font-weight: 600; margin-top: 6px; }
+.cheer[hidden] { display: none; }
+.timer { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.timer-time { font: 600 30px/1 var(--display); font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+
+/* label tag */
+.tag { position: relative; display: inline-block; max-width: 100%; align-self: flex-start; background: var(--green); color: var(--on-green); font-weight: 700; font-size: 12px; line-height: 1.25; letter-spacing: .16em; text-transform: uppercase; padding: 10px 14px 10px 32px; border-radius: 3px 9px 9px 3px; outline: 1px dashed rgb(255 255 255 / .38); outline-offset: -4px; overflow-wrap: anywhere; }
+.tag::before { content: ""; position: absolute; left: 12px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--card); box-shadow: inset 0 1px 2px rgb(0 0 0 / .4); }
+.homes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.home { display: flex; flex-direction: column; gap: 12px; }
+.home .items { font-weight: 600; }
+.home dl { margin: 0; display: grid; gap: 10px; }
+.home dt { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.home dd { margin: 2px 0 0; }
+
+.letgo { display: flex; flex-direction: column; }
+.lg-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.lg-row:first-child { border-top: 0; }
+.pill { flex: none; width: 82px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 0; border-radius: 6px; border: 1.5px solid var(--green); color: var(--ink); }
+.pill.toss { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.pill.donate { background: transparent; }
+.pill.move { border-style: dashed; }
+.pill.ask { background: var(--wash); border-color: var(--wash); }
+.lg-row b { display: block; }
+
+.index-card { border: 1.5px dashed var(--sage); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 24px; background: var(--card); }
+.kg h3 { font-family: var(--body); font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.need li { padding: 8px 0 8px 22px; position: relative; border-top: 1px solid var(--line); }
+.need li:first-child { border-top: 0; }
+.need li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--sage); }
+
+/* tools */
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.tool { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.tool p { color: var(--ink-2); }
+.tool textarea { min-height: 70px; }
+.ci { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); width: 100%; }
+.ci img { flex: none; width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
+.ci-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ci-date { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.ci-head { font-weight: 600; color: var(--ink); }
+.ci ul li { padding-left: 14px; position: relative; color: var(--ink); }
+.ci ul li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 2px; background: var(--sage); }
+.ci h4 { margin: 4px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.copy-box { width: 100%; }
+.copy-box textarea { min-height: 140px; font-size: 14px; }
+.danger { color: var(--warn-ink); }
+
+.foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 14px; }
+.foot b { font: 500 18px/1.2 var(--display); color: var(--ink); font-style: italic; }
+
+@media (max-width: 480px) {
+  .tabs button { padding: 0 12px; }
+  .hero-photos img { height: 150px; }
+  .lg-row { gap: 10px; }
+  .pill { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="brand" id="brand" type="button">A place for everything</button>
+    <nav class="tabs" aria-label="Main">
+      <button type="button" id="tab-new">New spot</button>
+      <button type="button" id="tab-spots">My spots <span class="count" id="count"></span></button>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   Small helpers
+   ============================================================ */
+function h(tag, props) {
+  var el = document.createElement(tag);
+  var p = props || {};
+  Object.keys(p).forEach(function (k) {
+    var v = p[k];
+    if (v == null || v === false) return;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'value') el.value = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k === 'checked') el.checked = !!v;
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else el.setAttribute(k, String(v));
+  });
+  for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+  return el;
+}
+function append(el, kid) {
+  if (kid == null || kid === false) return;
+  if (Array.isArray(kid)) { kid.forEach(function (k) { append(el, k); }); return; }
+  el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+}
+var ICONS = {
+  camera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  clock: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6"/>',
+  copy: '<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+  trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>'
+};
+function icon(name) {
+  var s = document.createElement('span');
+  s.className = 'ic';
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || '') + '</svg>';
+  return s;
+}
+function $(id) { return document.getElementById(id); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function S(v, max) { return typeof v === 'string' ? v.trim().slice(0, max || 400) : ''; }
+function A(v, n) { return Array.isArray(v) ? v.slice(0, n) : []; }
+function fmtDate(ts) {
+  try { return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); } catch (e) { return ''; }
+}
+function safeImg(u) { return typeof u === 'string' && u.indexOf('data:image/') === 0 ? u : ''; }
+function uid() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+/* ============================================================
+   State
+   ============================================================ */
+var MAX_PHOTOS = 3;
+var TIER_MINUTES = [5, 20, 60];
+var state = {
+  view: 'new', spotId: null,
+  spots: [], spotsLoaded: false, pendingOpen: null,
+  sample: null, sampleState: 'pending',
+  draft: { photos: [], note: '', busy: false },
+  job: null, error: '', toolError: '',
+  tier: {}, tweak: '',
+  timer: null, timerId: null,
+  confirmDelete: false, saveFailed: false, copyBox: '', loadNote: ''
+};
+
+/* ============================================================
+   Example plan (clearly marked as an example in the page)
+   ============================================================ */
+var EXAMPLE = {
+  id: 'example', example: true, thumbs: [], checkins: [], done: {},
+  plan: {
+    name: 'Kitchen counter',
+    seen: 'Looks like mail, school papers, a backpack, keys and a couple of dishes, all sharing one stretch of counter.',
+    whyItPiles: 'Everything lands on the first flat spot inside the door. Nothing has a home yet, so the counter turns into the home.',
+    tiers: [
+      { minutes: 5, title: 'Tiny reset', steps: [
+        'Carry every dish to the sink.',
+        'Toss the junk mail and trash into the bin.',
+        'Stack all the loose paper in one pile on the left.',
+        'Wipe the cleared counter once.' ] },
+      { minutes: 20, title: 'Real reset', steps: [
+        'Sort the paper pile into keep, act on, and recycle.',
+        'Put the act-on stack in one folder by the fridge.',
+        'Hang the keys on a hook or drop them in a bowl by the door.',
+        'Send the backpack to the floor by the door.',
+        'Put this month\'s kid art in a flat box to sort later.' ] },
+      { minutes: 60, title: 'Set up the system', steps: [
+        'Pick one container for each home below.',
+        'Put a label on each container.',
+        'Move everything off the counter and into its home.',
+        'Add a 10 minute weekly paper check to your calendar.',
+        'Take an after photo so you can see the win.' ] }
+    ],
+    homes: [
+      { label: 'Mail + papers', items: 'Mail, school forms, permission slips', where: 'The end of the counter closest to the door', container: 'A two-slot paper sorter or a magazine file', rule: 'Open mail over the bin. Forms that need action go in the front slot.' },
+      { label: 'Keys + wallet', items: 'Keys, wallet, sunglasses', where: 'On the wall right inside the door', container: 'A hook or a small bowl', rule: 'Keys never go past the door.' },
+      { label: 'Bags', items: 'Backpacks and lunch boxes', where: 'The floor by the door', container: 'A big basket or a row of hooks', rule: 'Bags land here. Lunch boxes go straight to the sink.' },
+      { label: 'Clear zone', items: 'Nothing. This is your white space.', where: 'The two feet of counter next to the stove', container: 'None needed', rule: 'Dinner gets this spot, so nothing else lands here.' }
+    ],
+    letGo: [
+      { item: 'Junk mail and old coupons', route: 'toss', note: 'Recycle them right now.' },
+      { item: 'Extra cords and chargers', route: 'move', note: 'They can live in a drawer in the office.' },
+      { item: 'Kid art from this month', route: 'ask', note: 'Let your kid pick favorites. Take photos of the rest.' }
+    ],
+    keepGoing: {
+      daily: 'Two minutes while the coffee brews. Put anything on the counter back in its home.',
+      weekly: 'Sunday evening, empty the front paper slot. Ten minutes is plenty.',
+      rule: 'If it has a home, it goes home. If it does not, it gets one this week.',
+      anchor: 'Hook it onto something you already do, like starting the coffee.'
+    },
+    shopping: ['Paper sorter or magazine file', 'One hook or a small bowl']
+  }
+};
+
+/* ============================================================
+   Photos: shrink before sending and before saving
+   ============================================================ */
+async function loadBitmap(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file); } catch (e) { /* fall through */ }
+  }
+  var url = URL.createObjectURL(file);
+  try {
+    var img = new Image();
+    await new Promise(function (res, rej) { img.onload = res; img.onerror = function () { rej(new Error('decode')); }; img.src = url; });
+    return img;
+  } finally { URL.revokeObjectURL(url); }
+}
+function canvasBlob(c, q) {
+  return new Promise(function (res, rej) { c.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/jpeg', q); });
+}
+function draw(src, w0, h0, side) {
+  var s = Math.min(1, side / Math.max(w0, h0));
+  var w = Math.max(1, Math.round(w0 * s)), hh = Math.max(1, Math.round(h0 * s));
+  var c = document.createElement('canvas');
+  c.width = w; c.height = hh;
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hh);
+  ctx.drawImage(src, 0, 0, w, hh);
+  return c;
+}
+async function prepPhoto(file, thumbSide) {
+  var bmp = await loadBitmap(file);
+  var big = draw(bmp, bmp.width, bmp.height, 1280);
+  if (bmp.close) bmp.close();
+  var small = draw(big, big.width, big.height, thumbSide || 480);
+  return { blob: await canvasBlob(big, 0.82), thumb: small.toDataURL('image/jpeg', 0.62) };
+}
+function dataUrlToBlob(u) {
+  var parts = u.split(','), mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+  var bin = atob(parts[1]), arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+function looksLikeImage(f) { return (f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name || ''); }
+
+/* ============================================================
+   Storage: private db per person, local fallback, memory last
+   ============================================================ */
+var LS_KEY = 'place-for-everything.spots.v1';
+var store = {
+  mode: 'pending', db: null, col: '', pending: new Set(), timers: new Map(), objs: new Map(), initP: null,
+  init: function (onSpots) {
+    var self = this;
+    this.initP = (async function () {
+      var db = null, id = null;
+      try {
+        var c = window.claude;
+        if (c && c.use) {
+          var got = await Promise.all([c.use('db'), c.use('user')]);
+          if (got[0] && got[1]) { id = await got[1].id(); if (id) db = got[0]; }
+        }
+      } catch (e) { db = null; }
+      if (db) {
+        self.db = db; self.col = 'data/users/' + id; self.mode = 'cloud';
+        self.watch(onSpots);
+      } else {
+        self.mode = 'local';
+        onSpots(self.readLocal(), 'local');
+      }
+    })();
+    return this.initP;
+  },
+  ready: function () { return Promise.race([this.initP, sleep(15000)]).then(function () { if (store.mode === 'pending') store.mode = 'local'; }); },
+  watch: function (cb) {
+    var got = false;
+    var t = setTimeout(function () { if (!got) cb(null, 'slow'); }, 10000);
+    try {
+      this.db.collection(this.col).onSnapshot(function (snap) {
+        got = true; clearTimeout(t);
+        var list = [];
+        snap.docs.forEach(function (d) {
+          try { var x = JSON.parse(JSON.stringify(d.data())); if (x && x.id && x.plan) list.push(x); } catch (e) { /* skip */ }
+        });
+        cb(list, 'cloud');
+      }, function () { clearTimeout(t); cb(null, 'error'); });
+    } catch (e) { clearTimeout(t); cb(null, 'error'); }
+  },
+  readLocal: function () {
+    try { var raw = localStorage.getItem(LS_KEY); var l = raw ? JSON.parse(raw) : []; return Array.isArray(l) ? l.filter(function (x) { return x && x.id && x.plan; }) : []; } catch (e) { return []; }
+  },
+  writeLocal: function () {
+    localStorage.setItem(LS_KEY, JSON.stringify(state.spots.filter(function (s) { return !s.example; })));
+  },
+  queue: function (spot, delay) {
+    this.pending.add(spot.id);
+    this.objs.set(spot.id, spot);
+    clearTimeout(this.timers.get(spot.id));
+    var self = this;
+    this.timers.set(spot.id, setTimeout(function () { self.flush(spot.id); }, delay == null ? 450 : delay));
+  },
+  flush: async function (id) {
+    this.timers.delete(id);
+    var spot = this.objs.get(id);
+    if (spot && state.spots.indexOf(spot) < 0) spot = state.spots.find(function (s) { return s.id === id; });
+    if (spot) {
+      try {
+        await this.ready();
+        if (this.mode === 'cloud') await this.db.doc(this.col + '/' + id).set(JSON.parse(JSON.stringify(spot)));
+        else this.writeLocal();
+        state.saveFailed = false;
+      } catch (e) { state.saveFailed = true; }
+    }
+    if (!this.timers.has(id)) this.pending.delete(id);
+    updateFoot();
+  },
+  remove: async function (id) {
+    clearTimeout(this.timers.get(id)); this.timers.delete(id); this.pending.delete(id);
+    try {
+      await this.ready();
+      if (this.mode === 'cloud') await this.db.doc(this.col + '/' + id).delete();
+      else this.writeLocal();
+      state.saveFailed = false;
+    } catch (e) { state.saveFailed = true; }
+    updateFoot();
+  }
+};
+function persist(spot) { spot.updatedAt = Date.now(); store.queue(spot); }
+
+function receiveSpots(list, how) {
+  var before = currentSpot();
+  if (list) {
+    var local = new Map(state.spots.map(function (s) { return [s.id, s]; }));
+    var merged = list.map(function (s) {
+      var loc = local.get(s.id);
+      return loc && (store.pending.has(s.id) || (loc.updatedAt || 0) >= (s.updatedAt || 0)) ? loc : s;
+    });
+    state.spots.forEach(function (s) {
+      if (store.pending.has(s.id) && !merged.some(function (m) { return m.id === s.id; })) merged.push(s);
+    });
+    merged.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    state.spots = merged;
+  }
+  state.loadNote = how === 'slow' || how === 'error' ? how : '';
+  state.spotsLoaded = true;
+  if (state.pendingOpen) {
+    var id = state.pendingOpen; state.pendingOpen = null;
+    if (state.spots.some(function (s) { return s.id === id; })) { state.view = 'spot'; state.spotId = id; before = null; }
+  }
+  var after = currentSpot();
+  if (state.view === 'spot' && !after) state.view = 'spots';
+  updateTabs(); updateFoot();
+  if (state.job) return;
+  if (state.view === 'spots') renderMain();
+  else if (state.view === 'spot') { if (after !== before) renderMain(); }
+  else renderRecent();
+}
+function currentSpot() { return state.spots.find(function (s) { return s.id === state.spotId; }); }
+
+/* ============================================================
+   Claude: prompts, call, parsing
+   ============================================================ */
+var VOICE = [
+  'Voice: casual and friendly, like a supportive friend at the kitchen counter. Short sentences and simple words, about a fifth-grade reading level.',
+  'Be honest, a little funny, and never shaming. Talk about what works. Use real-life examples such as school pickup, laundry, mail, backpacks and the junk pile on the counter.',
+  'Do not use em dashes. Do not use the words journey, delve, streamline, level up, ultimate or crush. Do not write "it is not X, it is Y" sentences. No emojis and no hustle language. Vary how sentences begin.'
+].join('\n');
+
+var BELIEFS = [
+  'What you believe: something is always better than nothing. The system matters more than buying more stuff, so use what the person already has first.',
+  'Fewer decisions and less friction win. Put things where they are used. The plan must bend on low-energy days.'
+].join('\n');
+
+var SHAPE = '{\n' +
+'  "cantRead": "",\n' +
+'  "spotName": "2 to 4 words, like Kitchen counter",\n' +
+'  "seen": "1 or 2 sentences on what you see. Say looks like when unsure.",\n' +
+'  "whyItPiles": "1 sentence in plain words on what keeps this spot messy",\n' +
+'  "tiers": [\n' +
+'    {"minutes": 5, "title": "Tiny reset", "steps": ["..."]},\n' +
+'    {"minutes": 20, "title": "Real reset", "steps": ["..."]},\n' +
+'    {"minutes": 60, "title": "Set up the system", "steps": ["..."]}\n' +
+'  ],\n' +
+'  "homes": [{"label": "MAIL + PAPERS", "items": "what lives here", "where": "exact place in or right next to this spot", "container": "what to use", "rule": "one short house rule"}],\n' +
+'  "letGo": [{"item": "...", "route": "toss or donate or move or ask", "note": "short"}],\n' +
+'  "keepGoing": {"daily": "a 2 minute habit", "weekly": "a 10 minute weekly reset", "rule": "one sentence house rule", "anchor": "an existing daily habit to attach it to"},\n' +
+'  "shopping": ["only things truly needed"]\n' +
+'}';
+
+var RULES = [
+  'Rules for the plan:',
+  '- Base everything on what you can actually see. Never invent items. Ignore any people in the photos and do not describe them.',
+  '- If the photos do not show a space with things in it, or you cannot tell, put one friendly sentence in cantRead saying what to try (better light, step back, show the whole spot). Otherwise leave cantRead as an empty string.',
+  '- homes: 3 to 6. Together they cover everything that is staying. Each label is 1 to 3 words and will be printed on a real label. "where" points to a real place in or right next to the photographed spot. Prefer free or cheap containers the person likely has (shoebox, basket, jar, lunch bin). Include a clear zone when it fits, because empty space is a feature.',
+  '- letGo: things to toss, donate, move to another room, or ask someone about. Use ask when something might belong to another person. Use an empty array if nothing applies.',
+  '- tiers: exactly three, in order: 5, 20 and 60 minutes. Each has 3 to 6 concrete steps that start with a verb and name real things from the photos. The 20 builds on the 5. The 60 sets up the homes, containers and labels. No step repeats. The 5 minute tier must be doable on a bad day.',
+  '- keepGoing: tiny and realistic. The anchor ties the habit to something people already do.',
+  '- shopping: 0 to 4 items, cheapest first. Use an empty array when nothing is needed.',
+  '- Keep every string short, under about 140 characters. Never judge the person or the mess.',
+  'Reply with only the JSON object in this shape. No code fences, no extra words.'
+].join('\n');
+
+function planPrompt(note, count) {
+  return [
+    'You are a calm, practical home organizing coach. The person sent ' + (count > 1 ? count + ' photos of the same spot' : 'a photo of one problem spot') + ' in their home or workspace. Build a simple system where every item has a home, plus a way to keep it that way.',
+    VOICE, BELIEFS, RULES, SHAPE,
+    note ? 'The person added this note about the spot: "' + note.replace(/"/g, "'").slice(0, 400) + '"' : ''
+  ].filter(Boolean).join('\n\n');
+}
+function tweakPrompt(spot, note) {
+  return [
+    'You are a calm, practical home organizing coach. You made the plan below for the spot in the attached photos. The person says it is not quite right for their space.',
+    'Their note: "' + note.replace(/"/g, "'").slice(0, 500) + '"',
+    'Current plan: ' + JSON.stringify(spot.plan),
+    'Update the plan so it fits their note. Keep what already works and change only what the note needs. Return the complete updated plan.',
+    VOICE, BELIEFS, RULES, SHAPE
+  ].join('\n\n');
+}
+function checkinPrompt(spot) {
+  var p = spot.plan;
+  var brief = {
+    spot: p.name,
+    homes: p.homes.map(function (x) { return { label: x.label, where: x.where, rule: x.rule }; }),
+    houseRule: p.keepGoing.rule
+  };
+  return [
+    'You are a calm, practical home organizing coach. You set up a system for this spot earlier. The attached photo is a check-in taken later. Compare it with the plan and say what is holding and what is slipping.',
+    'The plan: ' + JSON.stringify(brief),
+    VOICE,
+    'Be kind and specific. Name real things you can see. If everything is holding, slipping can be an empty array. Ignore any people in the photo. If the photo does not show the same kind of spot, put one friendly sentence in cantRead.',
+    'Reply with only JSON, no code fences: {"cantRead": "", "headline": "one friendly sentence", "holding": ["what is working, up to 3"], "slipping": ["what drifted or still has no home, up to 3"], "nextStep": "one step that takes 5 minutes or less"}'
+  ].join('\n\n');
+}
+
+function parseJSON(text) {
+  var t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  var a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) throw { code: 'scrambled' };
+  try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { throw { code: 'scrambled' }; }
+}
+function normalizePlan(r) {
+  var cant = S(r.cantRead, 300);
+  if (cant) return { cantRead: cant };
+  var tiers = A(r.tiers, 3).map(function (t, i) {
+    return { minutes: TIER_MINUTES[i], title: S(t && t.title, 60) || ['Tiny reset', 'Real reset', 'Set up the system'][i],
+      steps: A(t && t.steps, 8).map(function (x) { return S(x, 240); }).filter(Boolean) };
+  }).filter(function (t) { return t.steps.length; });
+  var homes = A(r.homes, 8).map(function (x) {
+    x = x || {};
+    return { label: S(x.label, 40), items: S(x.items, 180), where: S(x.where, 220), container: S(x.container, 220), rule: S(x.rule, 220) };
+  }).filter(function (x) { return x.label; });
+  if (!tiers.length || !homes.length) throw { code: 'scrambled' };
+  var k = r.keepGoing || {};
+  return {
+    name: S(r.spotName, 40) || 'This spot',
+    seen: S(r.seen, 500), whyItPiles: S(r.whyItPiles, 400),
+    tiers: tiers, homes: homes,
+    letGo: A(r.letGo, 10).map(function (x) {
+      x = x || {};
+      var route = S(x.route, 12).toLowerCase();
+      return { item: S(x.item, 140), route: ['toss', 'donate', 'move', 'ask'].indexOf(route) >= 0 ? route : 'ask', note: S(x.note, 200) };
+    }).filter(function (x) { return x.item; }),
+    keepGoing: { daily: S(k.daily, 240), weekly: S(k.weekly, 240), rule: S(k.rule, 240), anchor: S(k.anchor, 240) },
+    shopping: A(r.shopping, 6).map(function (x) { return S(x, 120); }).filter(Boolean)
+  };
+}
+function normalizeCheckin(r) {
+  var cant = S(r.cantRead, 300);
+  if (cant) return { cantRead: cant };
+  return {
+    headline: S(r.headline, 220) || 'Thanks for checking in.',
+    holding: A(r.holding, 4).map(function (x) { return S(x, 220); }).filter(Boolean),
+    slipping: A(r.slipping, 4).map(function (x) { return S(x, 220); }).filter(Boolean),
+    nextStep: S(r.nextStep, 260)
+  };
+}
+async function ask(prompt, blobs, signal, job) {
+  var sample = state.sample;
+  if (!sample) throw { code: 'unavailable' };
+  var opts = { signal: signal, cache: false, modelTier: 'default',
+    onText: function (e) { if (job) { job.len = (e && e.text ? e.text.length : 0); paintBar(job); } } };
+  if (blobs && blobs.length) opts.images = blobs;
+  var res = await sample(prompt, opts);
+  if (res && res.truncated) throw { code: 'truncated' };
+  return res && res.text;
+}
+function friendly(e) {
+  var c = e && e.code;
+  if (c === 'not_granted') return 'I could not get permission to use Claude on this page. Reload it and say yes when it asks.';
+  if (c === 'rate_limited') return 'That was a lot of tries in a row. Wait a minute, then try again.';
+  if (c === 'truncated') return 'The plan got cut off before it finished. Try again, or use just one photo.';
+  if (c === 'scrambled') return 'I got a scrambled answer. Try again and it usually works.';
+  if (c === 'unavailable') return 'Claude is not available in this view, so I cannot read photos here.';
+  if (c === 'decode') return 'I could not open that photo. Try a different one, or a screenshot of it.';
+  if (c === 'cant') return e.message;
+  return 'Something went wrong on my end. Your photos are still here, so you can try again.';
+}
+
+/* ============================================================
+   Jobs (a running Claude request)
+   ============================================================ */
+var MSGS = {
+  plan: ['Looking at your photo...', 'Spotting what keeps landing here...', 'Finding a home for each thing...', 'Picking a tiny first step...', 'Writing it all down...'],
+  tweak: ['Reading your note...', 'Moving things around...', 'Updating the plan...'],
+  checkin: ['Comparing to your plan...', 'Looking for what is working...', 'Picking one small next step...']
+};
+function startJob(kind, spotId) {
+  var job = { kind: kind, spotId: spotId || null, ctl: new AbortController(), msgs: MSGS[kind], i: 0, len: 0, timer: null };
+  job.timer = setInterval(function () {
+    if (job.i < job.msgs.length - 1) job.i++;
+    var m = $('job-msg'); if (m) m.textContent = job.msgs[job.i];
+  }, 4200);
+  state.job = job; state.error = ''; state.toolError = '';
+  return job;
+}
+function endJob(job) { clearInterval(job.timer); if (state.job === job) state.job = null; }
+function paintBar(job) {
+  var b = $('job-bar'); if (!b) return;
+  b.style.width = Math.max(6, Math.min(95, Math.round(job.len / 4200 * 100))) + '%';
+}
+function cancelJob() { if (state.job) state.job.ctl.abort(); }
+
+async function startPlan() {
+  var d = state.draft;
+  if (!d.photos.length || state.job || state.sampleState !== 'ready') return;
+  var job = startJob('plan');
+  renderMain();
+  try {
+    var text = await ask(planPrompt(d.note.trim(), d.photos.length), d.photos.map(function (p) { return p.blob; }), job.ctl.signal, job);
+    var plan = normalizePlan(parseJSON(text));
+    if (plan.cantRead) throw { code: 'cant', message: plan.cantRead };
+    var now = Date.now();
+    var spot = { id: uid(), createdAt: now, updatedAt: now, thumbs: d.photos.map(function (p) { return p.thumb; }),
+      note: d.note.trim(), plan: plan, done: {}, checkins: [] };
+    state.spots.unshift(spot);
+    persist(spot);
+    state.draft = { photos: [], note: '', busy: false };
+    endJob(job);
+    openSpot(spot.id);
+    return;
+  } catch (e) {
+    if (!job.ctl.signal.aborted) state.error = friendly(e);
+  }
+  endJob(job);
+  if (state.view === 'new') renderMain();
+}
+
+async function runTweak(spot) {
+  var note = state.tweak.trim();
+  if (!note || state.job || state.sampleState !== 'ready') return;
+  var job = startJob('tweak', spot.id);
+  renderMain();
+  try {
+    var blobs = (spot.thumbs || []).map(safeImg).filter(Boolean).map(dataUrlToBlob);
+    var text = await ask(tweakPrompt(spot, note), blobs, job.ctl.signal, job);
+    var plan = normalizePlan(parseJSON(text));
+    if (plan.cantRead) throw { code: 'cant', message: plan.cantRead };
+    spot.plan = plan; spot.done = {}; state.tweak = '';
+    persist(spot);
+  } catch (e) {
+    if (!job.ctl.signal.aborted) state.toolError = friendly(e);
+  }
+  endJob(job);
+  if (state.view === 'spot' && state.spotId === spot.id) renderMain();
+}
+
+async function runCheckin(spot, file) {
+  if (state.job || state.sampleState !== 'ready') return;
+  var job = startJob('checkin', spot.id);
+  renderMain();
+  try {
+    var img;
+    try { img = await prepPhoto(file, 240); } catch (e) { throw { code: 'decode' }; }
+    var text = await ask(checkinPrompt(spot), [img.blob], job.ctl.signal, job);
+    var r = normalizeCheckin(parseJSON(text));
+    if (r.cantRead) throw { code: 'cant', message: r.cantRead };
+    r.at = Date.now(); r.thumb = img.thumb;
+    spot.checkins = [r].concat(spot.checkins || []).slice(0, 8);
+    persist(spot);
+  } catch (e) {
+    if (!job.ctl.signal.aborted) state.toolError = friendly(e);
+  }
+  endJob(job);
+  if (state.view === 'spot' && state.spotId === spot.id) renderMain();
+}
+
+/* ============================================================
+   Navigation + shell
+   ============================================================ */
+function clearTimer() { clearInterval(state.timerId); state.timerId = null; state.timer = null; }
+function navigate(view, id) {
+  state.view = view; state.spotId = id || null;
+  state.confirmDelete = false; state.copyBox = ''; state.toolError = '';
+  clearTimer(); updateTabs(); renderMain();
+  try { window.scrollTo({ top: 0 }); } catch (e) { /* ignore */ }
+  var hd = $('page-h'); if (hd) hd.focus({ preventScroll: true });
+}
+function openSpot(id) { navigate('spot', id); }
+function updateTabs() {
+  var v = state.view === 'new' ? 'new' : 'spots';
+  $('tab-new').setAttribute('aria-current', v === 'new' ? 'page' : 'false');
+  $('tab-spots').setAttribute('aria-current', v === 'spots' ? 'page' : 'false');
+  $('count').textContent = state.spots.length ? String(state.spots.length) : '';
+}
+function updateFoot() {
+  var f = $('foot'); if (!f) return;
+  var msg;
+  if (state.saveFailed) msg = 'Your last change did not save. Keep this tab open and try again in a minute.';
+  else if (store.mode === 'cloud') msg = 'Your spots save to your Claude account and stay private to you. Photos are shrunk to small copies first.';
+  else if (store.mode === 'local') msg = 'Your spots save on this device only. Photos are shrunk to small copies first.';
+  else msg = 'Checking where to save your spots...';
+  if (state.loadNote === 'slow') msg += ' Loading your saved spots is taking a while.';
+  if (state.loadNote === 'error') msg += ' I could not load your saved spots just now.';
+  f.replaceChildren(h('b', { text: 'Set it up. Keep it going.' }), h('span', { text: msg }));
+}
+function renderMain() {
+  var main = $('main'), view;
+  if (state.view === 'spot' && currentSpot()) view = spotView(currentSpot(), false);
+  else if (state.view === 'spots' || state.view === 'spot') view = spotsView();
+  else view = newView();
+  main.replaceChildren(view);
+}
+
+/* ============================================================
+   View: new spot
+   ============================================================ */
+function newView() {
+  var wrap = h('div', { class: 'stack' });
+  wrap.append(
+    h('div', { class: 'intro' },
+      h('h1', { id: 'page-h', tabindex: '-1', text: 'Show me the spot that is bugging you.' }),
+      h('p', { text: 'Take a photo of the clutter. I will find a home for everything in it and give you a tiny first step.' })),
+    captureCard(),
+    h('div', { id: 'recent' }));
+  renderRecent(wrap);
+  return wrap;
+}
+function renderRecent(root) {
+  var slot = (root || document).querySelector('#recent');
+  if (!slot) return;
+  if (state.spots.length) {
+    slot.replaceChildren(h('section', { class: 'sec' },
+      h('h2', { text: 'Pick up where you left off' }),
+      spotGrid(state.spots.slice(0, 3)),
+      state.spots.length > 3 ? h('div', { class: 'btn-row' }, h('button', { class: 'btn secondary', type: 'button', onclick: function () { navigate('spots'); } }, 'See all spots')) : null));
+  } else {
+    slot.replaceChildren(h('section', { class: 'sec' },
+      h('h2', { text: 'Here is the kind of plan you will get' }),
+      h('p', { class: 'lede', text: 'This one is an example, so you can see how it works before you add a photo.' }),
+      spotView(EXAMPLE, true)));
+  }
+}
+function canGo() { return state.draft.photos.length > 0 && !state.draft.busy && state.sampleState === 'ready' && !state.job; }
+function goStatus() {
+  if (state.sampleState === 'pending') return 'Connecting to Claude...';
+  if (state.sampleState === 'off') return 'Claude is not available in this view, so I cannot read photos yet. Open this page from your Claude account and it should work.';
+  if (state.sampleState === 'noimg') return 'This view cannot send photos to Claude. Open this page from your Claude account and it should work.';
+  if (state.draft.busy) return 'Getting your photo ready...';
+  if (!state.draft.photos.length) return 'Add a photo to get started.';
+  return '';
+}
+function updateGo() {
+  var b = $('go'), s = $('go-status');
+  if (b) b.disabled = !canGo();
+  if (s) s.textContent = goStatus();
+}
+function refreshCapture() {
+  var old = $('capture'); if (old && state.view === 'new') old.replaceWith(captureCard());
+}
+function captureCard() {
+  var d = state.draft;
+  if (state.job && state.job.kind === 'plan') {
+    var c = loadingCard(state.job, d.photos.map(function (p) { return p.thumb; }));
+    c.id = 'capture'; return c;
+  }
+  var full = d.photos.length >= MAX_PHOTOS;
+  var cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
+  var lib = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
+  cam.addEventListener('change', function () { addFiles(cam.files); });
+  lib.addEventListener('change', function () { addFiles(lib.files); });
+  var drop = h('div', { class: 'drop', id: 'drop' },
+    d.photos.length
+      ? h('div', { class: 'photos' }, d.photos.map(function (p, i) {
+          return h('div', { class: 'ph' },
+            h('img', { src: p.thumb, alt: 'Photo ' + (i + 1) + ' of your spot' }),
+            h('button', { class: 'ph-x', type: 'button', 'aria-label': 'Remove photo ' + (i + 1),
+              onclick: function () { d.photos.splice(i, 1); refreshCapture(); } }, icon('x')));
+        }))
+      : h('p', { class: 'drop-hint', text: 'Drop a photo here, paste one, or use a button.' }),
+    h('div', { class: 'btn-row', style: 'justify-content:center' },
+      h('button', { class: 'btn primary', type: 'button', disabled: full, onclick: function () { cam.click(); } }, icon('camera'), 'Take a photo'),
+      h('button', { class: 'btn secondary', type: 'button', disabled: full, onclick: function () { lib.click(); } }, icon('image'), 'Choose from photos')),
+    h('p', { class: 'small muted', text: d.photos.length === 1 ? 'Big spot? Add a close-up too. You can add up to 3.' : 'Up to 3 photos of the same spot.' }));
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('over');
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  var note = h('textarea', { id: 'note', rows: 2, maxlength: 300, placeholder: 'Like: papers pile up here every week, and the kids drop their bags here.',
+    oninput: function (e) { d.note = e.target.value; } });
+  note.value = d.note;
+  return h('section', { class: 'card capture', id: 'capture' },
+    drop, cam, lib,
+    h('div', { class: 'field' }, h('label', { for: 'note', text: 'Anything I should know? (optional)' }), note),
+    state.error ? h('p', { class: 'alert', role: 'alert', text: state.error }) : null,
+    h('button', { class: 'btn primary lg', id: 'go', type: 'button', disabled: !canGo(), onclick: startPlan }, 'Make my plan'),
+    h('p', { class: 'note-line', id: 'go-status', 'aria-live': 'polite', text: goStatus() }));
+}
+async function addFiles(fileList) {
+  var d = state.draft;
+  var files = Array.prototype.slice.call(fileList || []).filter(looksLikeImage);
+  if (!files.length || d.busy) return;
+  files = files.slice(0, MAX_PHOTOS - d.photos.length);
+  d.busy = true; state.error = ''; updateGo();
+  for (var i = 0; i < files.length; i++) {
+    try { d.photos.push(await prepPhoto(files[i])); }
+    catch (e) { state.error = friendly({ code: 'decode' }); }
+  }
+  d.busy = false;
+  refreshCapture();
+}
+document.addEventListener('paste', function (e) {
+  if (state.view !== 'new' || state.job) return;
+  var items = (e.clipboardData && e.clipboardData.files) || [];
+  if (items.length) addFiles(items);
+});
+
+function loadingCard(job, thumbs) {
+  var el = h('section', { class: 'card loading', 'aria-busy': 'true' },
+    thumbs && thumbs.length ? h('div', { class: 'photos small' }, thumbs.map(function (t) { return h('div', { class: 'ph' }, h('img', { src: t, alt: '' })); })) : null,
+    h('p', { class: 'loading-msg', id: 'job-msg', role: 'status', text: job.msgs[Math.min(job.i, job.msgs.length - 1)] }),
+    h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { id: 'job-bar' })),
+    h('p', { class: 'small muted', text: 'This usually takes under a minute.' }),
+    h('button', { class: 'btn ghost', type: 'button', onclick: cancelJob }, 'Cancel'));
+  setTimeout(function () { paintBar(job); }, 0);
+  return el;
+}
+
+/* ============================================================
+   View: all spots
+   ============================================================ */
+function stepCounts(spot) {
+  var total = 0, done = 0;
+  spot.plan.tiers.forEach(function (t, ti) {
+    t.steps.forEach(function (_, si) { total++; if (spot.done && spot.done['t' + t.minutes + '-' + si]) done++; });
+  });
+  return { done: done, total: total };
+}
+function spotGrid(spots) {
+  return h('div', { class: 'grid' }, spots.map(function (s) {
+    var c = stepCounts(s), img = safeImg((s.thumbs || [])[0]);
+    return h('button', { class: 'spot-card', type: 'button', onclick: function () { openSpot(s.id); } },
+      h('div', { class: 'cover' }, img ? h('img', { src: img, alt: '' }) : null),
+      h('div', { class: 'body' },
+        h('h3', { text: s.plan.name }),
+        h('span', { class: 'small muted', text: fmtDate(s.createdAt) + ' · ' + c.done + ' of ' + c.total + ' steps' }),
+        h('div', { class: 'meter', 'aria-hidden': 'true' }, h('i', { style: 'width:' + (c.total ? Math.round(c.done / c.total * 100) : 0) + '%' }))));
+  }));
+}
+function spotsView() {
+  var wrap = h('div', { class: 'stack' });
+  wrap.append(h('h1', { id: 'page-h', tabindex: '-1', text: 'My spots' }));
+  if (!state.spotsLoaded) {
+    wrap.append(h('p', { class: 'muted', text: 'Loading your spots...' }));
+  } else if (!state.spots.length) {
+    wrap.append(h('div', { class: 'card empty' },
+      h('p', { text: 'Nothing here yet. Your first spot will show up after you make a plan.' }),
+      h('button', { class: 'btn primary', type: 'button', onclick: function () { navigate('new'); } }, 'Add a spot')));
+  } else {
+    wrap.append(spotGrid(state.spots));
+  }
+  return wrap;
+}
+
+/* ============================================================
+   View: one spot (also used for the example)
+   ============================================================ */
+function spotView(spot, ex) {
+  var p = spot.plan;
+  var root = h('div', { class: 'stack spot' });
+  var imgs = (spot.thumbs || []).map(safeImg).filter(Boolean);
+  root.append(h('section', { class: 'head' },
+    ex ? null : h('button', { class: 'back', type: 'button', onclick: function () { navigate('spots'); } }, '← All spots'),
+    imgs.length ? h('div', { class: 'hero-photos' }, imgs.map(function (u, i) { return h('img', { src: u, alt: 'Photo ' + (i + 1) + ' of ' + p.name }); })) : null,
+    h('div', { class: 'title-row' },
+      h(ex ? 'h3' : 'h1', ex ? { text: p.name } : { id: 'page-h', tabindex: '-1', text: p.name }),
+      ex ? h('span', { class: 'chip', text: 'Example' }) : null),
+    p.seen ? h('p', { class: 'seen', text: p.seen }) : null,
+    p.whyItPiles ? h('div', { class: 'why' }, h('b', { text: 'Why it piles up' }), h('p', { text: p.whyItPiles })) : null));
+  root.append(stepsSection(spot, ex));
+  root.append(homesSection(p));
+  if (p.letGo.length) root.append(letGoSection(p));
+  root.append(keepSection(p));
+  if (p.shopping.length) root.append(needSection(p));
+  root.append(ex ? exampleCta() : toolsSection(spot));
+  return root;
+}
+
+function stepsSection(spot, ex) {
+  var tiers = spot.plan.tiers;
+  var sel = state.tier[spot.id];
+  if (!tiers.some(function (t) { return t.minutes === sel; })) sel = tiers[0].minutes;
+  var tabs = h('div', { class: 'tiers', role: 'tablist', 'aria-label': 'How much time do you have?' });
+  var panel = h('div', { class: 'card panel', role: 'tabpanel' });
+  var labels = { 5: '5 min', 20: '20 min', 60: '1 hour' };
+  var tabEls = {};
+
+  function tierCount(t) {
+    var n = 0; t.steps.forEach(function (_, i) { if (spot.done && spot.done['t' + t.minutes + '-' + i]) n++; });
+    return n;
+  }
+  function paintCounts() {
+    tiers.forEach(function (t) { tabEls[t.minutes].querySelector('small').textContent = tierCount(t) + ' of ' + t.steps.length; });
+  }
+  function select(m, focus) {
+    sel = m; state.tier[spot.id] = m;
+    tiers.forEach(function (t) {
+      var on = t.minutes === m;
+      tabEls[t.minutes].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabEls[t.minutes].tabIndex = on ? 0 : -1;
+    });
+    if (focus) tabEls[m].focus();
+    paintPanel();
+  }
+  tiers.forEach(function (t, idx) {
+    var b = h('button', { class: 'tier-tab', type: 'button', role: 'tab', id: 'tab-' + t.minutes,
+      onclick: function () { select(t.minutes); },
+      onkeydown: function (e) {
+        var j = e.key === 'ArrowRight' ? idx + 1 : e.key === 'ArrowLeft' ? idx - 1 : -1;
+        if (j >= 0 && j < tiers.length) { e.preventDefault(); select(tiers[j].minutes, true); }
+      } }, h('span', { text: labels[t.minutes] }), h('small', { text: '' }));
+    tabEls[t.minutes] = b; tabs.append(b);
+  });
+
+  function paintTimer(box, minutes) {
+    var tm = state.timer;
+    box.replaceChildren();
+    if (tm && !tm.done) {
+      box.append(h('span', { class: 'timer-time', id: 'timer-time', role: 'timer', text: clock(tm.end - Date.now()) }),
+        h('button', { class: 'btn secondary small-btn', type: 'button', onclick: function () { clearTimer(); paintTimer(box, sel); } }, 'Stop'));
+    } else if (tm && tm.done) {
+      box.append(h('span', { role: 'status', text: 'Time. Stop here, or keep going if you are on a roll.' }),
+        h('button', { class: 'btn secondary small-btn', type: 'button', onclick: function () { clearTimer(); paintTimer(box, sel); } }, 'Reset timer'));
+    } else {
+      box.append(h('button', { class: 'btn secondary small-btn', type: 'button', onclick: function () { startTimer(box, minutes); } }, icon('clock'),
+        'Start a ' + (minutes === 60 ? '1 hour' : minutes + ' minute') + ' timer'));
+    }
+  }
+  function startTimer(box, minutes) {
+    clearTimer();
+    state.timer = { end: Date.now() + minutes * 60000, done: false };
+    state.timerId = setInterval(function () {
+      var left = state.timer ? state.timer.end - Date.now() : 0;
+      if (left <= 0) { clearInterval(state.timerId); state.timerId = null; if (state.timer) state.timer.done = true; var b = $('timer-box'); if (b) paintTimer(b, sel); return; }
+      var el = $('timer-time'); if (el) el.textContent = clock(left);
+    }, 500);
+    paintTimer(box, minutes);
+  }
+  function clock(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function paintPanel() {
+    var t = tiers.filter(function (x) { return x.minutes === sel; })[0];
+    panel.setAttribute('aria-labelledby', 'tab-' + sel);
+    panel.replaceChildren();
+    panel.append(h('h3', { text: t.title }));
+    var cheer = h('p', { class: 'cheer', role: 'status', text: 'Done. That counts, and you can stop here.' });
+    function paintCheer() { cheer.hidden = tierCount(t) !== t.steps.length; }
+    t.steps.forEach(function (text, i) {
+      var id = 't' + t.minutes + '-' + i;
+      var cb = h('input', { type: 'checkbox', checked: !!(spot.done && spot.done[id]),
+        onchange: function (e) {
+          if (!spot.done) spot.done = {};
+          if (e.target.checked) spot.done[id] = true; else delete spot.done[id];
+          paintCounts(); paintCheer();
+          if (!ex) persist(spot);
+        } });
+      panel.append(h('label', { class: 'step' }, cb, h('span', { class: 'box' }), h('span', { class: 'step-text', text: text })));
+    });
+    panel.append(cheer);
+    paintCheer();
+    var box = h('div', { class: 'timer', id: 'timer-box' });
+    panel.append(box);
+    paintTimer(box, sel);
+  }
+
+  var sec = h('section', { class: 'sec' },
+    h('h2', { text: 'Start where you are' }),
+    h('p', { class: 'lede', text: 'Something is always better than nothing. Pick the time you really have today.' }),
+    tabs, panel);
+  paintCounts(); select(sel);
+  return sec;
+}
+
+function homesSection(p) {
+  return h('section', { class: 'sec' },
+    h('h2', { text: 'A home for everything' }),
+    h('p', { class: 'lede', text: 'Each home gets a label. Use containers you already own first.' }),
+    h('div', { class: 'homes' }, p.homes.map(function (x) {
+      return h('article', { class: 'card home' },
+        h('span', { class: 'tag', text: x.label }),
+        x.items ? h('p', { class: 'items', text: x.items }) : null,
+        h('dl', {},
+          x.where ? h('div', {}, h('dt', { text: 'Where' }), h('dd', { text: x.where })) : null,
+          x.container ? h('div', {}, h('dt', { text: 'Use' }), h('dd', { text: x.container })) : null,
+          x.rule ? h('div', {}, h('dt', { text: 'House rule' }), h('dd', { text: x.rule })) : null));
+    })));
+}
+function letGoSection(p) {
+  var names = { toss: 'Toss', donate: 'Donate', move: 'Move', ask: 'Ask first' };
+  return h('section', { class: 'sec' },
+    h('h2', { text: 'Let go or move out' }),
+    h('div', { class: 'card letgo' }, p.letGo.map(function (x) {
+      return h('div', { class: 'lg-row' },
+        h('span', { class: 'pill ' + x.route, text: names[x.route] }),
+        h('div', {}, h('b', { text: x.item }), x.note ? h('span', { class: 'muted', text: x.note }) : null));
+    })));
+}
+function keepSection(p) {
+  var k = p.keepGoing;
+  var rows = [['Every day', k.daily], ['Every week', k.weekly], ['House rule', k.rule], ['Tie it to', k.anchor]].filter(function (r) { return r[1]; });
+  if (!rows.length) return h('span');
+  return h('section', { class: 'sec' },
+    h('h2', { text: 'Keep it going' }),
+    h('p', { class: 'lede', text: 'Setting it up is the big part. These small habits keep it that way.' }),
+    h('div', { class: 'index-card' }, rows.map(function (r) { return h('div', { class: 'kg' }, h('h3', { text: r[0] }), h('p', { text: r[1] })); })));
+}
+function needSection(p) {
+  return h('section', { class: 'sec' },
+    h('h2', { text: 'Maybe grab' }),
+    h('p', { class: 'lede', text: 'Check your house first. A box from another room works fine.' }),
+    h('ul', { class: 'card need' }, p.shopping.map(function (x) { return h('li', { text: x }); })));
+}
+function exampleCta() {
+  return h('div', { class: 'btn-row' },
+    h('button', { class: 'btn primary', type: 'button', onclick: function () { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* ignore */ } var n = $('go'); if (n) n.focus({ preventScroll: true }); } }, 'Try it with my own photo'));
+}
+
+/* ============================================================
+   Spot tools: tweak, check-in, copy, delete
+   ============================================================ */
+function planAsText(spot, labelsOnly) {
+  var p = spot.plan, lines = [];
+  if (labelsOnly) { p.homes.forEach(function (x) { lines.push(x.label.toUpperCase()); }); return lines.join('\n'); }
+  lines.push(p.name + ' reset', '');
+  p.tiers.forEach(function (t) {
+    lines.push(t.minutes + ' min: ' + t.title);
+    t.steps.forEach(function (s) { lines.push('- ' + s); });
+    lines.push('');
+  });
+  lines.push('Homes');
+  p.homes.forEach(function (x) { lines.push('- ' + x.label + (x.where ? ': ' + x.where : '')); });
+  return lines.join('\n');
+}
+async function copyText(text, btn, done) {
+  var ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* try the old way */ }
+  if (!ok) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    } catch (e) { ok = false; }
+  }
+  if (ok) {
+    var old = btn.lastChild.textContent; btn.lastChild.textContent = done;
+    setTimeout(function () { btn.lastChild.textContent = old; }, 1600);
+  } else {
+    state.copyBox = text; renderMain();
+  }
+}
+
+function toolsSection(spot) {
+  var sec = h('section', { class: 'sec' });
+  if (state.job && state.job.spotId === spot.id) {
+    sec.append(loadingCard(state.job, null));
+    return sec;
+  }
+  sec.append(h('h2', { text: 'Make it yours' }));
+  if (state.toolError) sec.append(h('p', { class: 'alert', role: 'alert', text: state.toolError }));
+  var ready = state.sampleState === 'ready';
+
+  var tw = h('textarea', { id: 'tweak', rows: 2, maxlength: 400, placeholder: 'Like: we have no wall space by the door, or the kids cannot reach that shelf.',
+    oninput: function (e) { state.tweak = e.target.value; var b = $('tweak-go'); if (b) b.disabled = !ready || !state.tweak.trim(); } });
+  tw.value = state.tweak;
+  var tweak = h('div', { class: 'card tool' },
+    h('h3', { text: 'Not quite right?' }),
+    h('p', { text: 'Tell me what does not fit your space and I will change the plan.' }),
+    h('label', { class: 'sr-only', for: 'tweak', text: 'What does not fit your space' }), tw,
+    h('button', { class: 'btn primary', id: 'tweak-go', type: 'button', disabled: !ready || !state.tweak.trim(), onclick: function () { runTweak(spot); } }, icon('refresh'), 'Update my plan'));
+
+  var cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
+  cam.addEventListener('change', function () { if (cam.files && cam.files[0]) runCheckin(spot, cam.files[0]); });
+  var cis = (spot.checkins || []).map(function (c) {
+    var img = safeImg(c.thumb);
+    return h('article', { class: 'ci' },
+      img ? h('img', { src: img, alt: 'Check-in photo from ' + fmtDate(c.at) }) : null,
+      h('div', { class: 'ci-body' },
+        h('span', { class: 'ci-date', text: fmtDate(c.at) }),
+        h('p', { class: 'ci-head', text: c.headline }),
+        c.holding && c.holding.length ? h('div', {}, h('h4', { text: 'Holding' }), h('ul', {}, c.holding.map(function (x) { return h('li', { text: x }); }))) : null,
+        c.slipping && c.slipping.length ? h('div', {}, h('h4', { text: 'Slipping' }), h('ul', {}, c.slipping.map(function (x) { return h('li', { text: x }); }))) : null,
+        c.nextStep ? h('div', {}, h('h4', { text: 'Next small step' }), h('p', { text: c.nextStep })) : null));
+  });
+  var check = h('div', { class: 'card tool' },
+    h('h3', { text: 'Check in later' }),
+    h('p', { text: 'Come back in a few days with a new photo. I will tell you what is holding and what is slipping.' }),
+    cam,
+    h('button', { class: 'btn secondary', type: 'button', disabled: !ready, onclick: function () { cam.click(); } }, icon('camera'), 'Add a check-in photo'),
+    cis);
+  sec.append(h('div', { class: 'tools' }, tweak, check));
+
+  var actions = h('div', { class: 'actions' });
+  var b1 = h('button', { class: 'btn secondary small-btn', type: 'button' }, icon('copy'), h('span', { text: 'Copy checklist' }));
+  b1.addEventListener('click', function () { copyText(planAsText(spot, false), b1, 'Copied'); });
+  var b2 = h('button', { class: 'btn secondary small-btn', type: 'button' }, icon('copy'), h('span', { text: 'Copy labels' }));
+  b2.addEventListener('click', function () { copyText(planAsText(spot, true), b2, 'Copied'); });
+  actions.append(b1, b2);
+  if (state.confirmDelete) {
+    actions.append(h('span', { class: 'danger', text: 'Delete this spot for good?' }),
+      h('button', { class: 'btn secondary small-btn', type: 'button', onclick: function () { deleteSpot(spot); } }, 'Yes, delete'),
+      h('button', { class: 'btn ghost small-btn', type: 'button', onclick: function () { state.confirmDelete = false; renderMain(); } }, 'Keep it'));
+  } else {
+    actions.append(h('button', { class: 'btn ghost small-btn', type: 'button', onclick: function () { state.confirmDelete = true; renderMain(); } }, icon('trash'), 'Delete spot'));
+  }
+  sec.append(actions);
+  if (state.copyBox) {
+    var box = h('div', { class: 'copy-box field' },
+      h('label', { for: 'copy-text', text: 'Your browser blocked copying. Select all and copy from here.' }),
+      h('textarea', { id: 'copy-text', readonly: true }));
+    box.querySelector('textarea').value = state.copyBox;
+    sec.append(box);
+    setTimeout(function () { var t = $('copy-text'); if (t) { t.focus(); t.select(); } }, 0);
+  }
+  return sec;
+}
+function deleteSpot(spot) {
+  state.spots = state.spots.filter(function (s) { return s.id !== spot.id; });
+  store.remove(spot.id);
+  state.confirmDelete = false;
+  navigate('spots');
+}
+
+/* ============================================================
+   Boot
+   ============================================================ */
+async function initSample() {
+  try {
+    var s = window.claude && window.claude.use ? await window.claude.use('sample') : null;
+    if (s) {
+      state.sample = s; state.sampleState = 'ready';
+      try { var lim = s.limits ? await s.limits() : null; if (lim && lim.images === false) state.sampleState = 'noimg'; } catch (e) { /* assume images work */ }
+    } else state.sampleState = 'off';
+  } catch (e) { state.sampleState = 'off'; }
+  updateGo();
+  if (state.view === 'spot') { var b = $('tweak-go'); if (b) b.disabled = state.sampleState !== 'ready' || !state.tweak.trim(); }
+}
+
+function start(saved) {
+  saved = saved || {};
+  if (saved.note) state.draft.note = String(saved.note).slice(0, 300);
+  if (saved.view === 'spots') state.view = 'spots';
+  if (saved.view === 'spot' && saved.spotId) { state.pendingOpen = saved.spotId; state.view = 'spots'; }
+  $('brand').addEventListener('click', function () { navigate('new'); });
+  $('tab-new').addEventListener('click', function () { navigate('new'); });
+  $('tab-spots').addEventListener('click', function () { navigate('spots'); });
+  updateTabs(); updateFoot(); renderMain();
+  initSample();
+  store.init(receiveSpots).then(function () { updateFoot(); });
+}
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+  window.claude.hot.snapshot(function () { return { view: state.view, spotId: state.spotId, note: state.draft.note }; });
+}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start(window.claude && window.claude.hot ? window.claude.hot.data : {});
+})();
+</script>
+</body>
+</html>
